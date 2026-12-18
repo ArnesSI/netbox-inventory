@@ -6,7 +6,6 @@ from netbox.views import generic
 from utilities.views import register_model_view
 
 from .. import filtersets, forms, models, tables
-from ..template_content import WARRANTY_PROGRESSBAR
 
 __all__ = (
     'AssetView',
@@ -23,11 +22,6 @@ __all__ = (
 @register_model_view(models.Asset)
 class AssetView(generic.ObjectView):
     queryset = models.Asset.objects.all()
-
-    def get_extra_context(self, request, instance):
-        context = super().get_extra_context(request, instance)
-        context['warranty_progressbar'] = Template(WARRANTY_PROGRESSBAR)
-        return context
 
 
 @register_model_view(models.Asset, 'list', path='', detail=False)
