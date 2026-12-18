@@ -65,7 +65,12 @@ WARRANTY_PROGRESSBAR = """
 class AssetInfoExtension(PluginTemplateExtension):
     def left_page(self):
         object = self.context.get('object')
-        asset = Asset.objects.filter(**{self.kind: object}).first()
+        user = self.context['request'].user
+        asset = (
+            Asset.objects.restrict(user, 'view')
+            .filter(**{self.kind: object})
+            .first()
+        )
         context = {'asset': asset}
         context['warranty_progressbar'] = Template(WARRANTY_PROGRESSBAR)
         return self.render(
