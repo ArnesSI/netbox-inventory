@@ -432,6 +432,7 @@ class Asset(NamedModel, ImageAttachmentsMixin, ContactsMixin):
         self.validate_hardware_types()
         self.validate_hardware()
         self.validate_unique_serial()
+        self.validate_unique_asset_tag()
         self.update_status()
         return super().clean()
 
@@ -510,6 +511,22 @@ class Asset(NamedModel, ImageAttachmentsMixin, ContactsMixin):
         if other:
             raise ValidationError(
                 {'serial': f'Asset with this serial number already exists: {other}'}
+            )
+
+    def validate_unique_asset_tag(self):
+        """
+        If enabled, ensure asset tag is unique across all assets.
+        """
+        if not get_plugin_setting('asset_unique_asset_tag') or not self.asset_tag:
+            return
+        other = (
+            Asset.objects.filter(asset_tag__iexact=self.asset_tag)
+            .exclude(pk=self.pk)
+            .first()
+        )
+        if other:
+            raise ValidationError(
+                {'asset_tag': f'Asset with this asset tag already exists: {other}'}
             )
 
     def update_status(self):

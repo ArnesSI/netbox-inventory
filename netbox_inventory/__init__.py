@@ -24,6 +24,7 @@ class NetBoxInventoryConfig(PluginConfig):
         ],
         'sync_hardware_serial_asset_tag': False,
         'asset_unique_serial': False,
+        'asset_unique_asset_tag': False,
         'asset_import_create_purchase': False,
         'asset_import_create_device_type': False,
         'asset_import_create_module_type': False,

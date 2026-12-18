@@ -2,9 +2,15 @@ from django.forms import ValidationError
 from django.test import TestCase, override_settings
 
 from dcim.models import Device, DeviceRole, DeviceType, Manufacturer, Site
+from tenancy.models import Tenant
 from utilities.exceptions import AbortRequest
 
-from ..settings import CONFIG_SYNC_OFF, CONFIG_SYNC_ON, CONFIG_UNIQUE_SERIAL_ON
+from ..settings import (
+    CONFIG_SYNC_OFF,
+    CONFIG_SYNC_ON,
+    CONFIG_UNIQUE_ASSET_TAG_ON,
+    CONFIG_UNIQUE_SERIAL_ON,
+)
 from netbox_inventory.models import (
     Asset,
     Delivery,
@@ -287,6 +293,77 @@ class TestAssetModel(TestCase):
             serial='asset1',
             status='stored',
             inventoryitem_type=self.inventoryitem_type1,
+        )
+        asset.full_clean()
+        asset.save()
+
+    @override_settings(PLUGINS_CONFIG=CONFIG_UNIQUE_ASSET_TAG_ON)
+    def test_unique_asset_tag_on_duplicate(self):
+        """
+        Test that creating asset with same asset tag raises ValidationError
+        """
+        tenant1 = Tenant.objects.create(name='tenant1', slug='tenant1')
+        asset = Asset(
+            asset_tag='ASSET1',
+            status='stored',
+            inventoryitem_type=self.inventoryitem_type1,
+            owning_tenant=tenant1,
+        )
+        with self.assertRaises(ValidationError) as cm:
+            asset.full_clean()
+        self.assertIn('asset_tag', cm.exception.message_dict)
+
+    @override_settings(PLUGINS_CONFIG=CONFIG_UNIQUE_ASSET_TAG_ON)
+    def test_unique_asset_tag_on_self(self):
+        """
+        Test that editing an existing asset does not prevent save
+        """
+        self.asset1.snapshot()
+        self.asset1.asset_tag = 'ASSET1'
+        self.asset1.full_clean()
+
+    @override_settings(PLUGINS_CONFIG=CONFIG_UNIQUE_ASSET_TAG_ON)
+    def test_unique_asset_tag_on_blank(self):
+        """
+        Test that assets without asset tag are not checked
+        """
+        asset = Asset(
+            asset_tag=None,
+            status='stored',
+            inventoryitem_type=self.inventoryitem_type1,
+        )
+        asset.full_clean()
+        asset.save()
+        asset = Asset(
+            asset_tag=None,
+            status='stored',
+            inventoryitem_type=self.inventoryitem_type1,
+        )
+        asset.full_clean()
+
+    @override_settings(PLUGINS_CONFIG=CONFIG_UNIQUE_ASSET_TAG_ON)
+    def test_unique_asset_tag_on_unique(self):
+        """
+        Test different asset tag is allowed
+        """
+        asset = Asset(
+            asset_tag='assetX',
+            status='stored',
+            inventoryitem_type=self.inventoryitem_type1,
+        )
+        asset.full_clean()
+        asset.save()
+
+    def test_unique_asset_tag_off(self):
+        """
+        Test the same asset tag on another owning tenant is allowed
+        """
+        tenant1 = Tenant.objects.create(name='tenant1', slug='tenant1')
+        asset = Asset(
+            asset_tag='asset1',
+            status='stored',
+            inventoryitem_type=self.inventoryitem_type1,
+            owning_tenant=tenant1,
         )
         asset.full_clean()
         asset.save()
