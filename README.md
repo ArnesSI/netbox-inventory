@@ -362,6 +362,7 @@ PLUGINS_CONFIG = {
 | `stored_additional_status_names` | `['retired',]`| List of statuses that are also considered as not in use by various filters.
 | `sync_hardware_serial_asset_tag` | `False` | When an asset is assigned or unassigned to a device, module or inventory item, update its serial number and asset tag to be in sync with the asset? For device and module device type or module type is also updated to match asset. For inventory items, manufacturer and part ID are updated to match asset. |
 | `asset_unique_serial` | `False` | Require asset serial numbers to be unique across all assets, regardless of hardware kind or manufacturer. Comparison is not case sensitive. After turning this on, existing duplicates can't be edited until the duplicate is resolved. |
+| `asset_unique_asset_tag` | `False` | Require asset tags to be unique across all assets, regardless of owning tenant. Comparison is not case sensitive. After turning this on, existing duplicates can't be edited until the duplicate is resolved. |
 | `asset_import_create_purchase` | `False` | When importing assets, automatically create any given purchase, delivery or supplier if it doesn't exist already |
 | `asset_import_create_device_type` | `False` | When importing a device type asset, automatically create manufacturer and/or device type if it doesn't exist |
 | `asset_import_create_module_type` | `False` | When importing a module type asset, automatically create manufacturer and/or module type if it doesn't exist |

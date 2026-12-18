@@ -19,7 +19,7 @@ from utilities.testing import APIViewTestCases, disable_warnings
 
 from ...models import Asset, Delivery, InventoryItemType, Purchase, Supplier
 from ..custom import APITestCase
-from ..settings import CONFIG_UNIQUE_SERIAL_ON
+from ..settings import CONFIG_UNIQUE_ASSET_TAG_ON, CONFIG_UNIQUE_SERIAL_ON
 
 
 class AssetTest(
@@ -161,12 +161,39 @@ class AssetTest(
             self.assertHttpStatus(response, status.HTTP_400_BAD_REQUEST)
         self.assertIn('serial', response.data)
 
+    @override_settings(PLUGINS_CONFIG=CONFIG_UNIQUE_ASSET_TAG_ON)
+    def test_unique_asset_tag_duplicate(self):
+        """
+        with asset_unique_asset_tag enabled, asset tag already used by another
+        asset is rejected
+        """
+        # Add object-level permission
+        obj_perm = ObjectPermission(name='Test permission', actions=['add'])
+        obj_perm.save()
+        obj_perm.users.add(self.user)
+        obj_perm.object_types.add(ObjectType.objects.get_for_model(self.model))
+
+        Asset.objects.create(
+            name='Asset with tag',
+            asset_tag='asset1',
+            status='stored',
+            device_type=self.device_type1,
+        )
+        create_data = copy(self.create_data[1])
+        create_data['asset_tag'] = 'ASSET1'
+        response = self.client.post(
+            self._get_list_url(), create_data, format='json', **self.header
+        )
+        with disable_warnings('django.request'):
+            self.assertHttpStatus(response, status.HTTP_400_BAD_REQUEST)
+        self.assertIn('asset_tag', response.data)
+
     @classmethod
     def setUpTestData(cls):
         manufacturer = Manufacturer.objects.create(
             name='Manufacturer 1', slug='manufacturer1'
         )
-        device_type1 = DeviceType.objects.create(
+        cls.device_type1 = DeviceType.objects.create(
             model='Device Type 1', slug='devicetype1', manufacturer=manufacturer
         )
         device_type2 = DeviceType.objects.create(
@@ -186,7 +213,7 @@ class AssetTest(
         cls.device1 = Device.objects.create(
             name='Device 1',
             role=role1,
-            device_type=device_type1,
+            device_type=cls.device_type1,
             site=site1,
             status='active',
         )
@@ -208,8 +235,8 @@ class AssetTest(
             name='Delivery1', purchase=cls.purchase1
         )
 
-        Asset.objects.create(name='Asset 1', serial='asset1', device_type=device_type1)
-        Asset.objects.create(name='Asset 2', serial='asset2', device_type=device_type1)
+        Asset.objects.create(name='Asset 1', serial='asset1', device_type=cls.device_type1)
+        Asset.objects.create(name='Asset 2', serial='asset2', device_type=cls.device_type1)
         Asset.objects.create(name='Asset 3', serial='asset3', rack_type=rack_type1)
 
         cls.create_data = [
@@ -217,7 +244,7 @@ class AssetTest(
                 'name': 'Asset 4',
                 'serial': 'asset4',
                 'status': 'stored',
-                'device_type': device_type1.pk,
+                'device_type': cls.device_type1.pk,
                 'device': None,
             },
             {
