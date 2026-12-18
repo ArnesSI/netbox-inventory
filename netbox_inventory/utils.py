@@ -1,7 +1,6 @@
 from django.core.exceptions import ImproperlyConfigured
 from django.db.models import Q
 from django.db.models.signals import pre_save
-from django.utils.translation import gettext as _
 
 from dcim.models import Device, InventoryItem, Module, Rack
 from netbox.plugins import get_plugin_config
@@ -36,10 +35,7 @@ def get_status_for(status):
         return None
     if status_name not in dict(AssetStatusChoices):
         raise ImproperlyConfigured(
-            _(
-                'netbox_inventory plugin configuration defines status {status_name}, but it '
-                'is not defined in FIELD_CHOICES["netbox_inventory.Asset.status"]'
-            ).format(status_name=status_name)
+            f'netbox_inventory plugin configuration defines status {status_name}, but it is not defined in FIELD_CHOICES["netbox_inventory.Asset.status"]'
         )
     return status_name
 
@@ -54,10 +50,7 @@ def get_all_statuses_for(status):
         return None
     if extra_statuses := status_names.difference(set(dict(AssetStatusChoices))):
         raise ImproperlyConfigured(
-            _(
-                'netbox_inventory plugin configuration defines statuses {extra_statuses}, '
-                'but these are not defined in FIELD_CHOICES["netbox_inventory.Asset.status"]'
-            ).format(extra_statuses=extra_statuses)
+            f'netbox_inventory plugin configuration defines statuses {extra_statuses}, but these are not defined in FIELD_CHOICES["netbox_inventory.Asset.status"]'
         )
     return list(status_names)
 

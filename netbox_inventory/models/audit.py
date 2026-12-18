@@ -297,11 +297,7 @@ class AuditFlowPageAssignment(
                     lookup += f'__{suffix}'
                 return lookup
 
-        raise FieldError(
-            _('No relation between {page_model} and {flow_model}').format(
-                page_model=page_model, flow_model=flow_model
-            )
-        )
+        raise FieldError(f'No relation between {page_model} and {flow_model}')
 
     def get_objects(
         self,
