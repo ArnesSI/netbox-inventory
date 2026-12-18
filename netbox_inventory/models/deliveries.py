@@ -26,7 +26,7 @@ class Purchase(NamedModel):
     Represents a purchase of a set of Assets from a Supplier.
     """
 
-    name = models.CharField(max_length=100)
+    name = models.CharField(max_length=100, db_collation='natural_sort')
     supplier = models.ForeignKey(
         help_text='Legal entity this purchase was made at',
         to='netbox_inventory.Supplier',
@@ -65,7 +65,7 @@ class Delivery(NamedModel):
     In each Delivery one or more Assets were delivered.
     """
 
-    name = models.CharField(max_length=100)
+    name = models.CharField(max_length=100, db_collation='natural_sort')
     purchase = models.ForeignKey(
         help_text='Purchase that this delivery is part of',
         to='netbox_inventory.Purchase',

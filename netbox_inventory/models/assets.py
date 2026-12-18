@@ -118,6 +118,7 @@ class Asset(NamedModel, ImageAttachmentsMixin, ContactsMixin):
         blank=True,
         null=False,
         default='',
+        db_collation='natural_sort',
     )
     asset_tag = models.CharField(
         help_text='Identifier assigned by owner',
@@ -126,6 +127,7 @@ class Asset(NamedModel, ImageAttachmentsMixin, ContactsMixin):
         null=True,
         default=None,
         verbose_name='Asset Tag',
+        db_collation='natural_sort',
     )
     serial = models.CharField(
         help_text='Identifier assigned by manufacturer',
@@ -134,6 +136,7 @@ class Asset(NamedModel, ImageAttachmentsMixin, ContactsMixin):
         blank=True,
         null=True,
         default=None,
+        db_collation='natural_sort',
     )
 
     #
