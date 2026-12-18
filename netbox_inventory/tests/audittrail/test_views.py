@@ -113,6 +113,7 @@ class AuditTrailViewTestCase(
         Check that objects can be marked seen in bulk (e.g. when running an audit flow).
         """
         self.add_permissions('netbox_inventory.add_audittrail')
+        self.add_permissions('netbox_inventory.view_asset')
 
         data = {
             'object_type_id': ObjectType.objects.get_for_model(Asset).pk,
@@ -132,6 +133,46 @@ class AuditTrailViewTestCase(
                 + 3  # from setUpTestData
             ),
         )
+
+    def test_bulk_add_constrained_permission(self) -> None:
+        """
+        Check that only objects the user is permitted to view can be marked seen.
+        """
+        self.add_permissions('netbox_inventory.add_audittrail')
+
+        assets = Asset.objects.order_by('pk')
+        existing_trails = list(AuditTrail.objects.values_list('pk', flat=True))
+        request = {
+            'path': reverse('plugins:netbox_inventory:audittrail_bulk_add'),
+            'data': post_data(
+                {
+                    'object_type_id': ObjectType.objects.get_for_model(Asset).pk,
+                    'pk': [asset.pk for asset in assets],
+                }
+            ),
+        }
+
+        # Without view permission for the objects, no audit trails are created.
+        response = self.client.post(**request)
+        self.assertHttpStatus(response, 302)
+        self.assertFalse(AuditTrail.objects.exclude(pk__in=existing_trails).exists())
+
+        # With view permission constrained to a single object, only that object is
+        # marked seen.
+        obj_perm = ObjectPermission(
+            name='Test permission',
+            constraints={'pk': assets[0].pk},
+            actions=['view'],
+        )
+        obj_perm.save()
+        obj_perm.users.add(self.user)
+        obj_perm.object_types.add(ObjectType.objects.get_for_model(Asset))
+
+        response = self.client.post(**request)
+        self.assertHttpStatus(response, 302)
+        new_trails = AuditTrail.objects.exclude(pk__in=existing_trails)
+        self.assertEqual(new_trails.count(), 1)
+        self.assertEqual(new_trails.get().object, assets[0])
 
     @override_settings(EXEMPT_VIEW_PERMISSIONS=['*'])
     def test_view_object_with_audit_trails(self) -> None:

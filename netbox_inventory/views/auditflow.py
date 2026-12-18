@@ -205,7 +205,9 @@ class AuditFlowRunView(generic.ObjectChildrenView):
             request,
             pk=request.GET.get('object_id'),
         )
-        queryset = self.page.get_objects(self.start_object)
+        queryset = self.page.get_objects(self.start_object).restrict(
+            request.user, 'view'
+        )
 
         # If the object list view has a queryset, get a list of lookups to prefetch from
         # it. This should solve possible N+1 query problems, since a custom queryset is
@@ -460,7 +462,7 @@ class AuditFlowRunView(generic.ObjectChildrenView):
             #       metadata will be pre-populated, just as when adding new items.
             qs = self.filterset(
                 request.POST,
-                self.child_model.objects.all(),
+                self.child_model.objects.restrict(request.user, 'view'),
                 request=request,
             ).qs
             if len(qs) == 1:
