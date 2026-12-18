@@ -1,0 +1,13 @@
+{% load i18n %}
+{% if record.hardware %}
+<a href="#" class="btn btn-sm btn-outline-dark disabled">
+    <i class="mdi mdi-vector-difference-ba" aria-hidden="true"></i>
+</a>
+{% else %}
+<a href="{% url 'plugins:netbox_inventory:asset_'|add:record.kind|add:'_create' %}?asset_id={{ record.pk }}" class="btn btn-sm btn-green" title="{% trans 'Create hardware from asset' %}">
+    <i class="mdi mdi-vector-difference-ba"></i>
+</a>
+{% endif %}
+<a href="{% url 'plugins:netbox_inventory:asset_assign' record.pk %}" class="btn btn-sm btn-orange" title="{% trans 'Edit hardware assignment' %}">
+    <i class="mdi mdi-vector-link"></i>
+</a>
