@@ -2,7 +2,7 @@ from functools import reduce
 
 import django_filters
 from django.db.models import Q
-from django.utils.translation import gettext as _
+from django.utils.translation import gettext_lazy as _
 
 from core.models import ObjectType
 from dcim.filtersets import DeviceFilterSet, InventoryItemFilterSet, ModuleFilterSet
@@ -59,13 +59,13 @@ __all__ = (
 class InventoryItemGroupFilterSet(PrimaryModelFilterSet):
     parent_id = django_filters.ModelMultipleChoiceFilter(
         queryset=InventoryItemGroup.objects.all(),
-        label='Parent group (ID)',
+        label=_('Parent group (ID)'),
     )
     ancestor_id = filters.TreeNodeMultipleChoiceFilter(
         queryset=InventoryItemGroup.objects.all(),
         field_name='parent',
         lookup_expr='in',
-        label='Inventory item group (ID)',
+        label=_('Inventory item group (ID)'),
     )
 
     class Meta:
@@ -84,13 +84,13 @@ class InventoryItemGroupFilterSet(PrimaryModelFilterSet):
 class AssetRoleFilterSet(PrimaryModelFilterSet):
     parent_id = django_filters.ModelMultipleChoiceFilter(
         queryset=AssetRole.objects.all(),
-        label='Parent role (ID)',
+        label=_('Parent role (ID)'),
     )
     ancestor_id = filters.TreeNodeMultipleChoiceFilter(
         queryset=AssetRole.objects.all(),
         field_name='parent',
         lookup_expr='in',
-        label='Asset role ancestor (ID)',
+        label=_('Asset role ancestor (ID)'),
     )
 
     class Meta:
@@ -112,18 +112,18 @@ class InventoryItemTypeFilterSet(PrimaryModelFilterSet):
     manufacturer_id = django_filters.ModelMultipleChoiceFilter(
         field_name='manufacturer',
         queryset=Manufacturer.objects.all(),
-        label='Manufacturer (ID)',
+        label=_('Manufacturer (ID)'),
     )
     manufacturer = django_filters.ModelMultipleChoiceFilter(
         field_name='manufacturer__slug',
         queryset=Manufacturer.objects.all(),
-        label='Manufacturer (slug)',
+        label=_('Manufacturer (slug)'),
     )
     inventoryitem_group_id = filters.TreeNodeMultipleChoiceFilter(
         field_name='inventoryitem_group',
         queryset=InventoryItemGroup.objects.all(),
         lookup_expr='in',
-        label='Inventory item group (ID)',
+        label=_('Inventory item group (ID)'),
     )
 
     class Meta:
@@ -157,221 +157,221 @@ class AssetFilterSet(PrimaryModelFilterSet, ContactModelFilterSet):
         field_name='role',
         queryset=AssetRole.objects.all(),
         lookup_expr='in',
-        label='Asset role (ID)',
+        label=_('Asset role (ID)'),
     )
     role = filters.MultiValueCharFilter(
         field_name='role__slug',
         lookup_expr='iexact',
-        label='Asset role (slug)',
+        label=_('Asset role (slug)'),
     )
     kind = filters.MultiValueCharFilter(
         method='filter_kind',
-        label='Type of hardware',
+        label=_('Type of hardware'),
     )
     manufacturer_id = filters.MultiValueCharFilter(
         method='filter_manufacturer',
-        label='Manufacturer (ID)',
+        label=_('Manufacturer (ID)'),
     )
     manufacturer_name = filters.MultiValueCharFilter(
         method='filter_manufacturer',
-        label='Manufacturer (name)',
+        label=_('Manufacturer (name)'),
     )
     device = filters.MultiValueCharFilter(
         field_name='device__name',
         lookup_expr='iexact',
-        label='Device (name)',
+        label=_('Device (name)'),
     )
     device_id = django_filters.ModelMultipleChoiceFilter(
         field_name='device',
         queryset=Device.objects.all(),
-        label='Device (ID)',
+        label=_('Device (ID)'),
     )
     device_type_id = django_filters.ModelMultipleChoiceFilter(
         field_name='device_type',
         queryset=DeviceType.objects.all(),
-        label='Device type (ID)',
+        label=_('Device type (ID)'),
     )
     device_type = filters.MultiValueCharFilter(
         field_name='device_type__slug',
         lookup_expr='iexact',
-        label='Device type (slug)',
+        label=_('Device type (slug)'),
     )
     device_type_model = filters.MultiValueCharFilter(
         field_name='device_type__model',
         lookup_expr='icontains',
-        label='Device type (model)',
+        label=_('Device type (model)'),
     )
     device_role_id = django_filters.ModelMultipleChoiceFilter(
         field_name='device__role',
         queryset=DeviceRole.objects.all(),
-        label='Device role (ID)',
+        label=_('Device role (ID)'),
     )
     device_role = filters.MultiValueCharFilter(
         field_name='device__role__slug',
         lookup_expr='iexact',
-        label='Device role (slug)',
+        label=_('Device role (slug)'),
     )
     module_id = django_filters.ModelMultipleChoiceFilter(
         field_name='module',
         queryset=Module.objects.all(),
-        label='Module (ID)',
+        label=_('Module (ID)'),
     )
     module_type_id = django_filters.ModelMultipleChoiceFilter(
         field_name='module_type',
         queryset=ModuleType.objects.all(),
-        label='Module type (ID)',
+        label=_('Module type (ID)'),
     )
     module_type_model = filters.MultiValueCharFilter(
         field_name='module_type__model',
         lookup_expr='icontains',
-        label='Module type (model)',
+        label=_('Module type (model)'),
     )
     inventoryitem = filters.MultiValueCharFilter(
         field_name='inventoryitem__name',
         lookup_expr='iexact',
-        label='Inventory item (name)',
+        label=_('Inventory item (name)'),
     )
     inventoryitem_id = django_filters.ModelMultipleChoiceFilter(
         field_name='inventoryitem',
         queryset=InventoryItem.objects.all(),
-        label='Inventory item (ID)',
+        label=_('Inventory item (ID)'),
     )
     inventoryitem_type_id = django_filters.ModelMultipleChoiceFilter(
         field_name='inventoryitem_type',
         queryset=InventoryItemType.objects.all(),
-        label='Inventory item type (ID)',
+        label=_('Inventory item type (ID)'),
     )
     inventoryitem_type = filters.MultiValueCharFilter(
         field_name='inventoryitem_type__slug',
         lookup_expr='iexact',
-        label='Inventory item type (slug)',
+        label=_('Inventory item type (slug)'),
     )
     inventoryitem_type_model = filters.MultiValueCharFilter(
         field_name='inventoryitem_type__model',
         lookup_expr='icontains',
-        label='Inventory item type (model)',
+        label=_('Inventory item type (model)'),
     )
     inventoryitem_group_id = filters.TreeNodeMultipleChoiceFilter(
         field_name='inventoryitem_type__inventoryitem_group',
         queryset=InventoryItemGroup.objects.all(),
         lookup_expr='in',
-        label='Inventory item group (ID)',
+        label=_('Inventory item group (ID)'),
     )
     inventoryitem_group_name = filters.MultiValueCharFilter(
         field_name='inventoryitem_type__inventoryitem_group__name',
         lookup_expr='icontains',
-        label='Inventory item group (name)',
+        label=_('Inventory item group (name)'),
     )
     inventoryitem_role_id = django_filters.ModelMultipleChoiceFilter(
         field_name='inventoryitem__role',
         queryset=InventoryItemRole.objects.all(),
-        label='Inventory item role (ID)',
+        label=_('Inventory item role (ID)'),
     )
     inventoryitem_role = filters.MultiValueCharFilter(
         field_name='inventoryitem__role__slug',
         lookup_expr='iexact',
-        label='Inventory item role (slug)',
+        label=_('Inventory item role (slug)'),
     )
     rack = filters.MultiValueCharFilter(
         field_name='rack__name',
         lookup_expr='iexact',
-        label='Rack (name)',
+        label=_('Rack (name)'),
     )
     rack_id = django_filters.ModelMultipleChoiceFilter(
         field_name='rack',
         queryset=Rack.objects.all(),
-        label='Rack (ID)',
+        label=_('Rack (ID)'),
     )
     rack_type_id = django_filters.ModelMultipleChoiceFilter(
         field_name='rack_type',
         queryset=RackType.objects.all(),
-        label='Rack type (ID)',
+        label=_('Rack type (ID)'),
     )
     rack_type = filters.MultiValueCharFilter(
         field_name='rack_type__slug',
         lookup_expr='iexact',
-        label='Rack type (slug)',
+        label=_('Rack type (slug)'),
     )
     rack_type_model = filters.MultiValueCharFilter(
         field_name='rack_type__model',
         lookup_expr='icontains',
-        label='Rack type (model)',
+        label=_('Rack type (model)'),
     )
     rack_role_id = django_filters.ModelMultipleChoiceFilter(
         field_name='rack__role',
         queryset=RackRole.objects.all(),
-        label='Rack role (ID)',
+        label=_('Rack role (ID)'),
     )
     rack_role = filters.MultiValueCharFilter(
         field_name='rack__role__slug',
         lookup_expr='iexact',
-        label='Rack role (slug)',
+        label=_('Rack role (slug)'),
     )
     is_assigned = django_filters.BooleanFilter(
         method='filter_is_assigned',
-        label='Is assigned to hardware',
+        label=_('Is assigned to hardware'),
     )
     tenant_id = django_filters.ModelMultipleChoiceFilter(
         queryset=Tenant.objects.all(),
         field_name='tenant',
-        label='Tenant (ID)',
+        label=_('Tenant (ID)'),
     )
     tenant = django_filters.ModelMultipleChoiceFilter(
         queryset=Tenant.objects.all(),
         field_name='tenant__slug',
         to_field_name='slug',
-        label='Tenant (slug)',
+        label=_('Tenant (slug)'),
     )
     tenant_name = filters.MultiValueCharFilter(
         field_name='tenant__name',
         lookup_expr='icontains',
-        label='Tenant (name)',
+        label=_('Tenant (name)'),
     )
     owning_tenant_id = django_filters.ModelMultipleChoiceFilter(
         queryset=Tenant.objects.all(),
         field_name='owning_tenant',
-        label='Owning tenant (ID)',
+        label=_('Owning tenant (ID)'),
     )
     owning_tenant = django_filters.ModelMultipleChoiceFilter(
         queryset=Tenant.objects.all(),
         field_name='owning_tenant__slug',
         to_field_name='slug',
-        label='Owning tenant (slug)',
+        label=_('Owning tenant (slug)'),
     )
     owning_tenant_name = filters.MultiValueCharFilter(
         field_name='owning_tenant__name',
         lookup_expr='icontains',
-        label='Owning tenant (name)',
+        label=_('Owning tenant (name)'),
     )
     delivery_id = django_filters.ModelMultipleChoiceFilter(
         queryset=Delivery.objects.all(),
         field_name='delivery',
-        label='Delivery (ID)',
+        label=_('Delivery (ID)'),
     )
     delivery = django_filters.CharFilter(
         field_name='delivery__name',
         lookup_expr='iexact',
-        label='Delivery (name)',
+        label=_('Delivery (name)'),
     )
     purchase_id = django_filters.ModelMultipleChoiceFilter(
         queryset=Purchase.objects.all(),
         field_name='purchase',
-        label='Purchase (ID)',
+        label=_('Purchase (ID)'),
     )
     purchase = django_filters.CharFilter(
         field_name='purchase__name',
         lookup_expr='iexact',
-        label='Purchase (name)',
+        label=_('Purchase (name)'),
     )
     supplier_id = django_filters.ModelMultipleChoiceFilter(
         queryset=Supplier.objects.all(),
         field_name='purchase__supplier',
-        label='Supplier (ID)',
+        label=_('Supplier (ID)'),
     )
     supplier = django_filters.CharFilter(
         field_name='purchase__supplier__name',
         lookup_expr='iexact',
-        label='Supplier (name)',
+        label=_('Supplier (name)'),
     )
     delivery_date = filters.MultiValueDateFilter(
         field_name='delivery__date',
@@ -382,62 +382,62 @@ class AssetFilterSet(PrimaryModelFilterSet, ContactModelFilterSet):
     storage_site_id = django_filters.ModelMultipleChoiceFilter(
         queryset=Site.objects.all(),
         field_name='storage_location__site',
-        label='Storage site (ID)',
+        label=_('Storage site (ID)'),
     )
     storage_location_id = TreeNodeMultipleChoiceFilter(
         queryset=Location.objects.all(),
         field_name='storage_location',
         lookup_expr='in',
-        label='Storage location (ID)',
+        label=_('Storage location (ID)'),
     )
     installed_site_slug = filters.MultiValueCharFilter(
         method='filter_installed_site_slug',
-        label='Installed site (slug)',
+        label=_('Installed site (slug)'),
     )
     installed_site_id = filters.MultiValueCharFilter(
         method='filter_installed',
         field_name='site',
-        label='Installed site (ID)',
+        label=_('Installed site (ID)'),
     )
     installed_location_id = filters.MultiValueCharFilter(
         method='filter_installed',
         field_name='location',
-        label='Installed location (ID)',
+        label=_('Installed location (ID)'),
     )
     installed_rack_id = filters.MultiValueCharFilter(
         method='filter_installed',
         field_name='rack',
-        label='Installed rack (ID)',
+        label=_('Installed rack (ID)'),
     )
     installed_device_id = filters.MultiValueCharFilter(
         method='filter_installed_device',
         field_name='id',
-        label='Installed device (ID)',
+        label=_('Installed device (ID)'),
     )
     installed_device_name = filters.MultiValueCharFilter(
         method='filter_installed_device',
         field_name='name',
-        label='Installed device (name)',
+        label=_('Installed device (name)'),
     )
     located_site_id = filters.MultiValueCharFilter(
         method='filter_located',
         field_name='site',
-        label='Located site (ID)',
+        label=_('Located site (ID)'),
     )
     located_location_id = filters.MultiValueCharFilter(
         method='filter_located',
         field_name='location',
-        label='Located location (ID)',
+        label=_('Located location (ID)'),
     )
     tenant_any_id = filters.MultiValueCharFilter(
         method='filter_tenant_any',
         field_name='id',
-        label='Any tenant (slug)',
+        label=_('Any tenant (slug)'),
     )
     tenant_any = filters.MultiValueCharFilter(
         method='filter_tenant_any',
         field_name='slug',
-        label='Any tenant (slug)',
+        label=_('Any tenant (slug)'),
     )
 
     class Meta:
@@ -554,7 +554,7 @@ class AssetFilterSet(PrimaryModelFilterSet, ContactModelFilterSet):
 class HasAssetFilterMixin(NetBoxModelFilterSet):
     has_asset_assigned = django_filters.BooleanFilter(
         method='_has_asset_assigned',
-        label='Has an asset assigned',
+        label=_('Has an asset assigned'),
     )
 
     def _has_asset_assigned(self, queryset, name, value):
@@ -606,7 +606,7 @@ class PurchaseFilterSet(PrimaryModelFilterSet):
     supplier_id = django_filters.ModelMultipleChoiceFilter(
         field_name='supplier',
         queryset=Supplier.objects.all(),
-        label='Supplier (ID)',
+        label=_('Supplier (ID)'),
     )
     status = django_filters.MultipleChoiceFilter(
         choices=PurchaseStatusChoices,
@@ -630,22 +630,22 @@ class DeliveryFilterSet(PrimaryModelFilterSet):
     purchase_id = django_filters.ModelMultipleChoiceFilter(
         field_name='purchase',
         queryset=Purchase.objects.all(),
-        label='Purchase (ID)',
+        label=_('Purchase (ID)'),
     )
     supplier_id = django_filters.ModelMultipleChoiceFilter(
         field_name='purchase__supplier',
         queryset=Supplier.objects.all(),
-        label='Supplier (ID)',
+        label=_('Supplier (ID)'),
     )
     contact_group_id = django_filters.ModelMultipleChoiceFilter(
         queryset=ContactGroup.objects.all(),
         field_name='receiving_contact__groups',
-        label='Contact Group (ID)',
+        label=_('Contact Group (ID)'),
     )
     receiving_contact_id = django_filters.ModelMultipleChoiceFilter(
         field_name='receiving_contact',
         queryset=Contact.objects.all(),
-        label='Contact (ID)',
+        label=_('Contact (ID)'),
     )
 
     class Meta:
@@ -759,7 +759,7 @@ class AuditTrailFilterSet(NetBoxModelFilterSet):
     object_type = ContentTypeFilter()
     source_id = django_filters.ModelMultipleChoiceFilter(
         queryset=AuditTrailSource.objects.all(),
-        label='Source (ID)',
+        label=_('Source (ID)'),
     )
     source = django_filters.ModelMultipleChoiceFilter(
         field_name='source__slug',

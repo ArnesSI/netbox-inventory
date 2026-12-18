@@ -1,6 +1,7 @@
 from django.db.models import Model
 from django.http import HttpRequest
 from django.template import Template
+from django.utils.translation import gettext_lazy as _
 
 from core.models import ObjectType
 from netbox.plugins import PluginTemplateExtension
@@ -13,6 +14,7 @@ from .utils import query_located
 #
 
 WARRANTY_PROGRESSBAR = """
+{% load i18n %}
 {% with record.warranty_progress as wp %}
 {% with record.warranty_remaining as wr %}
 {% with settings.PLUGINS_CONFIG.netbox_inventory.asset_warranty_expire_warning_days as wthresh %}
@@ -20,7 +22,7 @@ WARRANTY_PROGRESSBAR = """
 {% if wp is None and wr.days <= 0 %}
   <div class="progress" role="progressbar">
     <div class="progress-bar progress-bar-striped text-bg-danger" style="width:100%;">
-      Expired {{ record.warranty_end|timesince|split:','|first }} ago
+      {% blocktrans with expires=record.warranty_end|timesince|split:','|first %}Expired {{ expires }} ago{% endblocktrans %}
     </div>
   </div>
 {% elif wp is None and wr.days > 0 %}
@@ -45,13 +47,13 @@ WARRANTY_PROGRESSBAR = """
     style="width: {% if wp < 0 %}0%{% else %}{{ wp }}%{% endif %};"
   ></div>
   {% if record.warranty_progress >= 100 %}
-    <span class="justify-content-center d-flex align-items-center position-absolute text-light w-100 h-100">Expired {{ record.warranty_end|timesince|split:','|first }} ago</span>
+    <span class="justify-content-center d-flex align-items-center position-absolute text-light w-100 h-100">{% blocktrans with expires=record.warranty_end|timesince|split:','|first %}Expired {{ expires }} ago{% endblocktrans %}</span>
   {% elif record.warranty_progress >= 35 %}
     <span class="justify-content-center d-flex align-items-center position-absolute text-body-emphasis w-100 h-100">{{ record.warranty_end|timeuntil|split:','|first }}</span>
   {% elif record.warranty_progress >= 0 %}
     <span class="justify-content-center d-flex align-items-center position-absolute text-body-emphasis w-100 h-100">{{ record.warranty_end|timeuntil|split:','|first }}</span>
   {% else %}
-    <span class="justify-content-center d-flex align-items-center position-absolute text-body-emphasis w-100 h-100">Starts in {{ record.warranty_start|timeuntil|split:','|first }}</span>
+    <span class="justify-content-center d-flex align-items-center position-absolute text-body-emphasis w-100 h-100">{% blocktrans with starts=record.warranty_start|timeuntil|split:','|first %}Starts in {{ starts }}{% endblocktrans %}</span>
   {% endif %}
 </div>
 
@@ -92,17 +94,17 @@ class AssetLocationCounts(PluginTemplateExtension):
         context = {
             'asset_stats': [
                 {
-                    'label': 'Installed',
+                    'label': _('Installed'),
                     'filter_field': f'installed_{self.location_type}_id',
                     'count': count_installed,
                 },
                 {
-                    'label': 'Stored',
+                    'label': _('Stored'),
                     'filter_field': f'storage_{self.location_type}_id',
                     'count': count_stored,
                 },
                 {
-                    'label': 'Total',
+                    'label': _('Total'),
                     'filter_field': f'located_{self.location_type}_id',
                     'count': count_installed + count_stored,
                 },
@@ -157,25 +159,25 @@ class ManufacturerAssetCounts(PluginTemplateExtension):
         context = {
             'asset_stats': [
                 {
-                    'label': 'Device',
+                    'label': _('Device'),
                     'filter_field': 'manufacturer_id',
                     'extra_filter': '&kind=device',
                     'count': count_device,
                 },
                 {
-                    'label': 'Module',
+                    'label': _('Module'),
                     'filter_field': 'manufacturer_id',
                     'extra_filter': '&kind=module',
                     'count': count_module,
                 },
                 {
-                    'label': 'Inventory Item',
+                    'label': _('Inventory Item'),
                     'filter_field': 'manufacturer_id',
                     'extra_filter': '&kind=inventoryitem',
                     'count': count_inventoryitem,
                 },
                 {
-                    'label': 'Total',
+                    'label': _('Total'),
                     'filter_field': 'manufacturer_id',
                     'count': count_device + count_module + count_inventoryitem,
                 },
@@ -208,7 +210,7 @@ class RackAssetCounts(PluginTemplateExtension):
         context = {
             'asset_stats': [
                 {
-                    'label': 'Installed',
+                    'label': _('Installed'),
                     'filter_field': 'installed_rack_id',
                     'count': assets_qs.count(),
                 },
@@ -228,14 +230,14 @@ class TenantAssetCounts(PluginTemplateExtension):
         context = {
             'asset_stats': [
                 {
-                    'label': 'Assigned',
+                    'label': _('Assigned'),
                     'filter_field': 'tenant_id',
                     'count': Asset.objects.restrict(user, 'view')
                     .filter(tenant=object)
                     .count(),
                 },
                 {
-                    'label': 'Owned',
+                    'label': _('Owned'),
                     'filter_field': 'owning_tenant_id',
                     'count': Asset.objects.restrict(user, 'view')
                     .filter(owning_tenant=object)
@@ -257,7 +259,7 @@ class ContactAssetCounts(PluginTemplateExtension):
         context = {
             'asset_stats': [
                 {
-                    'label': 'Assigned',
+                    'label': _('Assigned'),
                     'filter_field': 'contact',
                     'count': Asset.objects.restrict(user, 'view')
                     .filter(contacts__contact=object)

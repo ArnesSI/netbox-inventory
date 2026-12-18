@@ -1,6 +1,7 @@
 import logging
 
 from django.core.exceptions import ValidationError
+from django.utils.translation import gettext_lazy as _
 
 from core.models import ObjectType
 from dcim.forms import DeviceForm, InventoryItemForm, ModuleForm, RackForm
@@ -124,7 +125,7 @@ class AssetInventoryItemCreateForm(AssetCreateMixin, InventoryItemForm):
         for field_name in COMPONENT_FIELDS:
             field_value = self.cleaned_data.get(field_name)
             if field_value and component_set:
-                raise ValidationError('Only a single component can be selected')
+                raise ValidationError(_('Only a single component can be selected'))
             if field_value:
                 component_set = field_name
                 self.cleaned_data['component_type'] = ObjectType.objects.get(

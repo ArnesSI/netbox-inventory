@@ -1,5 +1,5 @@
 from django import forms
-from django.utils.translation import gettext as _
+from django.utils.translation import gettext_lazy as _
 
 from core.models import ObjectType
 from dcim.models import (
@@ -63,14 +63,14 @@ class InventoryItemGroupFilterForm(PrimaryModelFilterSetForm):
             'parent_id',
             'name',
             'description',
-            name='Attributes',
+            name=_('Attributes'),
         ),
     )
     parent_id = DynamicModelMultipleChoiceField(
         queryset=InventoryItemGroup.objects.all(),
         required=False,
         null_option='None',
-        label='Parent group',
+        label=_('Parent group'),
     )
     name = forms.CharField(
         required=False,
@@ -91,14 +91,14 @@ class AssetRoleFilterForm(PrimaryModelFilterSetForm):
             'name',
             'color',
             'description',
-            name='Attributes',
+            name=_('Attributes'),
         ),
     )
     parent_id = DynamicModelMultipleChoiceField(
         queryset=AssetRole.objects.all(),
         required=False,
         null_option='None',
-        label='Parent role',
+        label=_('Parent role'),
     )
     name = forms.CharField(
         required=False,
@@ -123,7 +123,7 @@ class InventoryItemTypeFilterForm(PrimaryModelFilterSetForm):
             'description',
             'manufacturer_id',
             'inventoryitem_group_id',
-            name='Attributes',
+            name=_('Attributes'),
         ),
     )
     slug = forms.CharField(
@@ -137,13 +137,13 @@ class InventoryItemTypeFilterForm(PrimaryModelFilterSetForm):
     manufacturer_id = DynamicModelMultipleChoiceField(
         queryset=Manufacturer.objects.all(),
         required=False,
-        label='Manufacturer',
+        label=_('Manufacturer'),
     )
     inventoryitem_group_id = DynamicModelMultipleChoiceField(
         queryset=InventoryItemGroup.objects.all(),
         required=False,
         null_option='None',
-        label='Inventory Item Group',
+        label=_('Inventory Item Group'),
     )
     tag = TagFilterField(model)
 
@@ -158,7 +158,7 @@ class AssetFilterForm(ContactModelFilterForm, PrimaryModelFilterSetForm):
             'role_id',
             'description',
             'asset_tag',
-            name='Attributes',
+            name=_('Attributes'),
         ),
         FieldSet(
             'serial',
@@ -173,10 +173,10 @@ class AssetFilterForm(ContactModelFilterForm, PrimaryModelFilterSetForm):
             'rack_type_id',
             'rack_role_id',
             'is_assigned',
-            name='Hardware',
+            name=_('Hardware'),
         ),
-        FieldSet('tenant_id', name='Usage'),
-        FieldSet('contact_group', 'contact_role', 'contact', name='Contacts'),
+        FieldSet('tenant_id', name=_('Usage')),
+        FieldSet('contact_group', 'contact_role', 'contact', name=_('Contacts')),
         FieldSet(
             'owning_tenant_id',
             'delivery_id',
@@ -186,7 +186,7 @@ class AssetFilterForm(ContactModelFilterForm, PrimaryModelFilterSetForm):
             'purchase_date',
             'warranty_start',
             'warranty_end',
-            name='Purchase',
+            name=_('Purchase'),
         ),
         FieldSet(
             'storage_site_id',
@@ -197,7 +197,7 @@ class AssetFilterForm(ContactModelFilterForm, PrimaryModelFilterSetForm):
             'installed_device_id',
             'located_site_id',
             'located_location_id',
-            name='Location',
+            name=_('Location'),
         ),
     )
 
@@ -225,17 +225,17 @@ class AssetFilterForm(ContactModelFilterForm, PrimaryModelFilterSetForm):
         queryset=AssetRole.objects.all(),
         required=False,
         null_option='None',
-        label='Asset role',
+        label=_('Asset role'),
     )
     kind = forms.MultipleChoiceField(
         choices=HardwareKindChoices,
         required=False,
-        help_text='Type of hardware',
+        help_text=_('Type of hardware'),
     )
     manufacturer_id = DynamicModelMultipleChoiceField(
         queryset=Manufacturer.objects.all(),
         required=False,
-        label='Manufacturer',
+        label=_('Manufacturer'),
     )
     device_type_id = DynamicModelMultipleChoiceField(
         queryset=DeviceType.objects.all(),
@@ -243,12 +243,12 @@ class AssetFilterForm(ContactModelFilterForm, PrimaryModelFilterSetForm):
         query_params={
             'manufacturer_id': '$manufacturer_id',
         },
-        label='Device type',
+        label=_('Device type'),
     )
     device_role_id = DynamicModelMultipleChoiceField(
         queryset=DeviceRole.objects.all(),
         required=False,
-        label='Device role',
+        label=_('Device role'),
     )
     module_type_id = DynamicModelMultipleChoiceField(
         queryset=ModuleType.objects.all(),
@@ -256,7 +256,7 @@ class AssetFilterForm(ContactModelFilterForm, PrimaryModelFilterSetForm):
         query_params={
             'manufacturer_id': '$manufacturer',
         },
-        label='Module type',
+        label=_('Module type'),
     )
     inventoryitem_type_id = DynamicModelMultipleChoiceField(
         queryset=InventoryItemType.objects.all(),
@@ -264,17 +264,17 @@ class AssetFilterForm(ContactModelFilterForm, PrimaryModelFilterSetForm):
         query_params={
             'manufacturer_id': '$manufacturer',
         },
-        label='Inventory item type',
+        label=_('Inventory item type'),
     )
     inventoryitem_group_id = DynamicModelMultipleChoiceField(
         queryset=InventoryItemGroup.objects.all(),
         required=False,
-        label='Inventory item group',
+        label=_('Inventory item group'),
     )
     inventoryitem_role_id = DynamicModelMultipleChoiceField(
         queryset=InventoryItemRole.objects.all(),
         required=False,
-        label='Inventory item role',
+        label=_('Inventory item role'),
     )
     rack_type_id = DynamicModelMultipleChoiceField(
         queryset=RackType.objects.all(),
@@ -282,73 +282,73 @@ class AssetFilterForm(ContactModelFilterForm, PrimaryModelFilterSetForm):
         query_params={
             'manufacturer_id': '$manufacturer_id',
         },
-        label='Rack type',
+        label=_('Rack type'),
     )
     rack_role_id = DynamicModelMultipleChoiceField(
         queryset=RackRole.objects.all(),
         required=False,
-        label='Rack role',
+        label=_('Rack role'),
     )
     is_assigned = forms.NullBooleanField(
         required=False,
-        label='Is assigned to hardware',
+        label=_('Is assigned to hardware'),
         widget=forms.Select(choices=BOOLEAN_WITH_BLANK_CHOICES),
     )
     tenant_id = DynamicModelMultipleChoiceField(
         queryset=Tenant.objects.all(),
         required=False,
         null_option='None',
-        label='Tenant',
+        label=_('Tenant'),
     )
     owning_tenant_id = DynamicModelMultipleChoiceField(
         queryset=Tenant.objects.all(),
         required=False,
         null_option='None',
-        label='Owning tenant',
+        label=_('Owning tenant'),
     )
     delivery_id = DynamicModelMultipleChoiceField(
         queryset=Delivery.objects.all(),
         required=False,
         null_option='None',
-        label='Delivery',
+        label=_('Delivery'),
     )
     purchase_id = DynamicModelMultipleChoiceField(
         queryset=Purchase.objects.all(),
         required=False,
         null_option='None',
-        label='Purchase',
+        label=_('Purchase'),
     )
     supplier_id = DynamicModelMultipleChoiceField(
         queryset=Supplier.objects.all(),
         required=False,
         null_option='None',
-        label='Supplier',
+        label=_('Supplier'),
     )
     delivery_date = forms.DateField(
         required=False,
-        label='Delivery date',
+        label=_('Delivery date'),
         widget=DatePicker,
     )
     purchase_date = forms.DateField(
         required=False,
-        label='Purchase date',
+        label=_('Purchase date'),
         widget=DatePicker,
     )
     warranty_start = forms.DateField(
         required=False,
-        label='Warranty start',
+        label=_('Warranty start'),
         widget=DatePicker,
     )
     warranty_end = forms.DateField(
         required=False,
-        label='Warranty end',
+        label=_('Warranty end'),
         widget=DatePicker,
     )
     storage_site_id = DynamicModelMultipleChoiceField(
         queryset=Site.objects.all(),
         required=False,
-        label='Storage site',
-        help_text='When not in use asset is stored here',
+        label=_('Storage site'),
+        help_text=_('When not in use asset is stored here'),
     )
     storage_location_id = DynamicModelMultipleChoiceField(
         queryset=Location.objects.all(),
@@ -357,14 +357,14 @@ class AssetFilterForm(ContactModelFilterForm, PrimaryModelFilterSetForm):
         query_params={
             'site_id': '$storage_site_id',
         },
-        label='Storage location',
-        help_text='When not in use asset is stored here',
+        label=_('Storage location'),
+        help_text=_('When not in use asset is stored here'),
     )
     installed_site_id = DynamicModelMultipleChoiceField(
         queryset=Site.objects.all(),
         required=False,
-        label='Installed at site',
-        help_text='Currently installed here',
+        label=_('Installed at site'),
+        help_text=_('Currently installed here'),
     )
     installed_location_id = DynamicModelMultipleChoiceField(
         queryset=Location.objects.all(),
@@ -372,8 +372,8 @@ class AssetFilterForm(ContactModelFilterForm, PrimaryModelFilterSetForm):
         query_params={
             'site_id': '$installed_site_id',
         },
-        label='Installed at location',
-        help_text='Currently installed here',
+        label=_('Installed at location'),
+        help_text=_('Currently installed here'),
     )
     installed_rack_id = DynamicModelMultipleChoiceField(
         queryset=Rack.objects.all(),
@@ -382,8 +382,8 @@ class AssetFilterForm(ContactModelFilterForm, PrimaryModelFilterSetForm):
             'site_id': '$installed_site_id',
             'location_id': '$installed_location_id',
         },
-        label='Installed in rack',
-        help_text='Currently installed here',
+        label=_('Installed in rack'),
+        help_text=_('Currently installed here'),
     )
     installed_device_id = DynamicModelMultipleChoiceField(
         queryset=Device.objects.all(),
@@ -393,13 +393,13 @@ class AssetFilterForm(ContactModelFilterForm, PrimaryModelFilterSetForm):
             'location_id': '$installed_location_id',
             'rack_id': '$installed_rack_id',
         },
-        label='Installed in device',
+        label=_('Installed in device'),
     )
     located_site_id = DynamicModelMultipleChoiceField(
         queryset=Site.objects.all(),
         required=False,
-        label='Located at site',
-        help_text='Currently installed or stored here',
+        label=_('Located at site'),
+        help_text=_('Currently installed or stored here'),
     )
     located_location_id = DynamicModelMultipleChoiceField(
         queryset=Location.objects.all(),
@@ -407,8 +407,8 @@ class AssetFilterForm(ContactModelFilterForm, PrimaryModelFilterSetForm):
         query_params={
             'site_id': '$located_site_id',
         },
-        label='Located at location',
-        help_text='Currently installed or stored here',
+        label=_('Located at location'),
+        help_text=_('Currently installed or stored here'),
     )
     tag = TagFilterField(model)
 
@@ -422,8 +422,8 @@ class SupplierFilterForm(ContactModelFilterForm, PrimaryModelFilterSetForm):
     model = Supplier
     fieldsets = (
         FieldSet('q', 'filter_id', 'tag', 'owner_id'),
-        FieldSet('name', 'slug', 'description', name='Attributes'),
-        FieldSet('contact_group', 'contact_role', 'contact', name='Contacts'),
+        FieldSet('name', 'slug', 'description', name=_('Attributes')),
+        FieldSet('contact_group', 'contact_role', 'contact', name=_('Contacts')),
     )
 
     name = forms.CharField(
@@ -442,7 +442,7 @@ class SupplierFilterForm(ContactModelFilterForm, PrimaryModelFilterSetForm):
         queryset=ContactGroup.objects.all(),
         required=False,
         null_option='None',
-        label='Contact Group',
+        label=_('Contact Group'),
     )
     contact = DynamicModelMultipleChoiceField(
         queryset=Contact.objects.all(),
@@ -451,7 +451,7 @@ class SupplierFilterForm(ContactModelFilterForm, PrimaryModelFilterSetForm):
         query_params={
             'group_id': '$contact_group',
         },
-        label='Contact',
+        label=_('Contact'),
     )
 
     tag = TagFilterField(model)
@@ -462,7 +462,7 @@ class PurchaseFilterForm(PrimaryModelFilterSetForm):
     fieldsets = (
         FieldSet('q', 'filter_id', 'tag', 'owner_id'),
         FieldSet(
-            'name', 'description', 'supplier_id', 'status', 'date', name='Attributes'
+            'name', 'description', 'supplier_id', 'status', 'date', name=_('Attributes')
         ),
     )
 
@@ -477,7 +477,7 @@ class PurchaseFilterForm(PrimaryModelFilterSetForm):
     supplier_id = DynamicModelMultipleChoiceField(
         queryset=Supplier.objects.all(),
         required=False,
-        label='Supplier',
+        label=_('Supplier'),
     )
     status = forms.MultipleChoiceField(
         choices=PurchaseStatusChoices,
@@ -499,7 +499,7 @@ class DeliveryFilterForm(PrimaryModelFilterSetForm):
             'contact_group_id',
             'receiving_contact_id',
             'date',
-            name='Attributes',
+            name=_('Attributes'),
         ),
     )
 
@@ -514,7 +514,7 @@ class DeliveryFilterForm(PrimaryModelFilterSetForm):
     supplier_id = DynamicModelMultipleChoiceField(
         queryset=Supplier.objects.all(),
         required=False,
-        label='Supplier',
+        label=_('Supplier'),
     )
     purchase_id = DynamicModelMultipleChoiceField(
         queryset=Purchase.objects.all(),
@@ -522,13 +522,13 @@ class DeliveryFilterForm(PrimaryModelFilterSetForm):
         query_params={
             'supplier_id': '$supplier_id',
         },
-        label='Purchase',
+        label=_('Purchase'),
     )
     contact_group_id = DynamicModelMultipleChoiceField(
         queryset=ContactGroup.objects.all(),
         required=False,
         null_option='None',
-        label='Contact Group',
+        label=_('Contact Group'),
     )
     receiving_contact_id = DynamicModelMultipleChoiceField(
         queryset=Contact.objects.all(),
@@ -537,7 +537,7 @@ class DeliveryFilterForm(PrimaryModelFilterSetForm):
             'group_id': '$contact_group_id',
         },
         null_option='None',
-        label='Receiving contact',
+        label=_('Receiving contact'),
     )
     date = forms.DateField(label=_('Delivery date'), required=False, widget=DatePicker)
     tag = TagFilterField(model)
@@ -580,11 +580,11 @@ class AuditFlowPageFilterForm(BaseFlowFilterForm):
 
     fieldsets = (
         FieldSet('q', 'filter_id', 'tag', 'owner_id'),
-        FieldSet('name', 'description', name='Attributes'),
+        FieldSet('name', 'description', name=_('Attributes')),
         FieldSet(
             'object_type_id',
             'assigned_flow_id',
-            name='Assignment',
+            name=_('Assignment'),
         ),
     )
 
@@ -594,16 +594,16 @@ class AuditFlowFilterForm(BaseFlowFilterForm):
 
     enabled = forms.NullBooleanField(
         required=False,
-        label='Enabled',
+        label=_('Enabled'),
         widget=forms.Select(choices=BOOLEAN_WITH_BLANK_CHOICES),
     )
 
     fieldsets = (
         FieldSet('q', 'filter_id', 'tag', 'owner_id'),
-        FieldSet('name', 'description', 'enabled', name='Attributes'),
+        FieldSet('name', 'description', 'enabled', name=_('Attributes')),
         FieldSet(
             'object_type_id',
-            name='Assignment',
+            name=_('Assignment'),
         ),
     )
 
@@ -627,7 +627,7 @@ class AuditTrailSourceFilterForm(PrimaryModelFilterSetForm):
 
     fieldsets = (
         FieldSet('q', 'filter_id', 'tag', 'owner_id'),
-        FieldSet('name', 'slug', 'description', name='Attributes'),
+        FieldSet('name', 'slug', 'description', name=_('Attributes')),
     )
 
 
@@ -643,7 +643,7 @@ class AuditTrailFilterForm(NetBoxModelFilterSetForm):
         queryset=AuditTrailSource.objects.all(),
         required=False,
         null_option='None',
-        label='Source',
+        label=_('Source'),
     )
     created__gte = forms.DateTimeField(
         required=False,
@@ -666,6 +666,6 @@ class AuditTrailFilterForm(NetBoxModelFilterSetForm):
         FieldSet(
             'object_type_id',
             'source_id',
-            name='Assignment',
+            name=_('Assignment'),
         ),
     )

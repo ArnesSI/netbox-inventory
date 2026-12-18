@@ -2,8 +2,9 @@
 {% extends 'netbox_inventory/asset_edit.html' %}
 {% load static %}
 {% load form_helpers %}
+{% load i18n %}
 
-{% block title %}Add multiple assets{% endblock %}
+{% block title %}{% trans "Add multiple assets" %}{% endblock %}
 
 {% block tabs %}
   {% include 'netbox_inventory/inc/asset_edit_header.html' with active_tab='bulk_add' %}

@@ -1,4 +1,5 @@
 from django import forms
+from django.utils.translation import gettext_lazy as _
 
 from utilities.forms.fields import ExpandableNameField
 
@@ -16,12 +17,14 @@ class AssetBulkAddForm(forms.Form):
     count = forms.IntegerField(
         min_value=1,
         required=True,
-        help_text='How many assets to create',
+        help_text=_('How many assets to create'),
     )
     pattern = ExpandableNameField(
-        label='Asset tag pattern',
+        label=_('Asset tag pattern'),
         required=False,
-        help_text='Optional. Supports alphanumeric ranges and must expand to the same number as count.',
+        help_text=_(
+            'Optional. Supports alphanumeric ranges and must expand to the same number as count.'
+        ),
     )
 
     def clean(self):
@@ -32,7 +35,9 @@ class AssetBulkAddForm(forms.Form):
         if count and pattern and len(pattern) != count:
             self.add_error(
                 'pattern',
-                f'Pattern expands to {len(pattern)} values, but count is {count}.',
+                _(
+                    'Pattern expands to {num_values} values, but count is {count}.'
+                ).format(num_values=len(pattern), count=count),
             )
 
         return cleaned_data

@@ -1,3 +1,5 @@
+from django.utils.translation import gettext_lazy as _
+
 from utilities.choices import ChoiceSet
 
 #
@@ -9,18 +11,18 @@ class AssetStatusChoices(ChoiceSet):
     key = 'Asset.status'
 
     CHOICES = [
-        ('stored', 'Stored', 'green'),
-        ('used', 'Used', 'blue'),
-        ('retired', 'Retired', 'gray'),
+        ('stored', _('Stored'), 'green'),
+        ('used', _('Used'), 'blue'),
+        ('retired', _('Retired'), 'gray'),
     ]
 
 
 class HardwareKindChoices(ChoiceSet):
     CHOICES = [
-        ('device', 'Device'),
-        ('module', 'Module'),
-        ('inventoryitem', 'Inventory Item'),
-        ('rack', 'Rack'),
+        ('device', _('Device')),
+        ('module', _('Module')),
+        ('inventoryitem', _('Inventory Item')),
+        ('rack', _('Rack')),
     ]
 
 
@@ -33,7 +35,7 @@ class PurchaseStatusChoices(ChoiceSet):
     key = 'Purchase.status'
 
     CHOICES = [
-        ('open', 'Open', 'cyan'),
-        ('partial', 'Partial', 'blue'),
-        ('closed', 'Closed', 'green'),
+        ('open', _('Open'), 'cyan'),
+        ('partial', _('Partial'), 'blue'),
+        ('closed', _('Closed'), 'green'),
     ]

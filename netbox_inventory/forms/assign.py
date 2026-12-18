@@ -1,4 +1,5 @@
 from django import forms
+from django.utils.translation import gettext_lazy as _
 
 from dcim.models import Device, InventoryItem, Location, Module, Rack, Site
 from netbox.forms import NetBoxModelForm
@@ -20,7 +21,7 @@ __all__ = (
 class AssetAssignMixin(forms.Form):
     name = forms.CharField(
         required=False,
-        label='Asset name',
+        label=_('Asset name'),
         help_text=Asset._meta.get_field('name').help_text,
     )
     tenant = DynamicModelChoiceField(
@@ -33,7 +34,9 @@ class AssetAssignMixin(forms.Form):
     def _clean_hardware_type(self, kind):
         hardware_type = self.cleaned_data[f'{kind}_type']
         if getattr(self.instance, f'{kind}_type') != hardware_type:
-            raise forms.ValidationError(f'You are not allowed to change {kind}_type')
+            raise forms.ValidationError(
+                _('You are not allowed to change {kind}_type').format(kind=kind)
+            )
         return hardware_type
 
     def _clean_hardware(self, kind):
@@ -52,12 +55,16 @@ class AssetAssignMixin(forms.Form):
                 self.instance, f'{kind}_type'
             ):
                 raise forms.ValidationError(
-                    f"{kind} type of selected {kind} does not match asset's {kind} type"
+                    _(
+                        "{kind} type of selected {kind} does not match asset's {kind} type"
+                    ).format(kind=kind)
                 )
 
             if Asset.objects.filter(**{kind: hardware}).exists():
                 raise forms.ValidationError(
-                    f'{kind} {hardware} already has asset assigned'
+                    _('{kind} {hardware} already has asset assigned').format(
+                        kind=kind, hardware=hardware
+                    )
                 )
 
         setattr(self.instance, kind, hardware)
@@ -85,9 +92,9 @@ class AssetDeviceAssignForm(AssetAssignMixin, NetBoxModelForm):
     device = DynamicModelChoiceField(
         queryset=Device.objects.all(),
         query_params={'device_type_id': '$device_type', 'site_id': '$site'},
-        label='Device',
+        label=_('Device'),
         required=False,
-        help_text='Set to empty to unassign asset from device',
+        help_text=_('Set to empty to unassign asset from device'),
         widget=APISelect(
             api_url='/api/plugins/inventory/dcim/devices/',
             attrs={
@@ -97,9 +104,9 @@ class AssetDeviceAssignForm(AssetAssignMixin, NetBoxModelForm):
     )
 
     fieldsets = (
-        FieldSet('name', name='Asset'),
-        FieldSet('site', 'device', name='Device'),
-        FieldSet('tenant', name='Assigned to'),
+        FieldSet('name', name=_('Asset')),
+        FieldSet('site', 'device', name=_('Device')),
+        FieldSet('tenant', name=_('Assigned to')),
     )
 
     class Meta:
@@ -130,9 +137,9 @@ class AssetModuleAssignForm(AssetAssignMixin, NetBoxModelForm):
     module = DynamicModelChoiceField(
         queryset=Module.objects.all(),
         query_params={'module_type_id': '$module_type', 'device_id': '$on_device'},
-        label='Module',
+        label=_('Module'),
         required=False,
-        help_text='Set to empty to unassign asset from module',
+        help_text=_('Set to empty to unassign asset from module'),
         widget=APISelect(
             api_url='/api/plugins/inventory/dcim/modules/',
             attrs={
@@ -142,9 +149,9 @@ class AssetModuleAssignForm(AssetAssignMixin, NetBoxModelForm):
     )
 
     fieldsets = (
-        FieldSet('name', name='Asset'),
-        FieldSet('site', 'on_device', 'module', name='Module'),
-        FieldSet('tenant', name='Tenancy'),
+        FieldSet('name', name=_('Asset')),
+        FieldSet('site', 'on_device', 'module', name=_('Module')),
+        FieldSet('tenant', name=_('Tenancy')),
     )
 
     class Meta:
@@ -184,9 +191,9 @@ class AssetInventoryItemAssignForm(AssetAssignMixin, NetBoxModelForm):
         # we can't filter on inventoryitem_type because inventoryitem doesn't
         # have relation to inventoryitem_type
         query_params={'device_id': '$on_device'},
-        label='Inventory item',
+        label=_('Inventory item'),
         required=False,
-        help_text='Set to empty to unassign asset from inventory item',
+        help_text=_('Set to empty to unassign asset from inventory item'),
         widget=APISelect(
             api_url='/api/plugins/inventory/dcim/inventory-items/',
             attrs={
@@ -196,9 +203,9 @@ class AssetInventoryItemAssignForm(AssetAssignMixin, NetBoxModelForm):
     )
 
     fieldsets = (
-        FieldSet('name', name='Asset'),
-        FieldSet('site', 'on_device', 'inventoryitem', name='Inventory Item'),
-        FieldSet('tenant', name='Tenancy'),
+        FieldSet('name', name=_('Asset')),
+        FieldSet('site', 'on_device', 'inventoryitem', name=_('Inventory Item')),
+        FieldSet('tenant', name=_('Tenancy')),
     )
 
     class Meta:
@@ -224,7 +231,9 @@ class AssetInventoryItemAssignForm(AssetAssignMixin, NetBoxModelForm):
 
             if Asset.objects.filter(inventoryitem=inventoryitem).exists():
                 raise forms.ValidationError(
-                    f'Inventory item {inventoryitem} already has asset assigned'
+                    _('Inventory item {item} already has asset assigned').format(
+                        item=inventoryitem
+                    )
                 )
 
         self.instance.inventoryitem = inventoryitem
@@ -250,15 +259,15 @@ class AssetRackAssignForm(AssetAssignMixin, NetBoxModelForm):
             'site_id': '$site',
             'location_id': '$location',
         },
-        label='Rack',
+        label=_('Rack'),
         required=False,
-        help_text='Set to empty to unassign asset from rack',
+        help_text=_('Set to empty to unassign asset from rack'),
     )
 
     fieldsets = (
-        FieldSet('name', name='Asset'),
-        FieldSet('site', 'location', 'rack', name='Rack'),
-        FieldSet('tenant', name='Tenancy'),
+        FieldSet('name', name=_('Asset')),
+        FieldSet('site', 'location', 'rack', name=_('Rack')),
+        FieldSet('tenant', name=_('Tenancy')),
     )
 
     class Meta:

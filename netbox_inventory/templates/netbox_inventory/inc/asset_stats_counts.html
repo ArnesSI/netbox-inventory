@@ -1,12 +1,13 @@
 {% load helpers %}
+{% load i18n %}
 {# renders panel simmilar to Related Objects with counts of assets related to object #}
 
 <div class="card">
-  <h5 class="card-header">Assets</h5>
+  <h5 class="card-header">{% trans "Assets" %}</h5>
   <ul class="list-group list-group-flush">
     {% for asset_stat in asset_stats %}
       <a href="{% url 'plugins:netbox_inventory:asset_list' %}?{{ asset_stat.filter_field }}={{ object.pk }}{{ asset_stat.extra_filter }}" class="list-group-item list-group-item-action d-flex justify-content-between">
-        {{ asset_stat.label|bettertitle }}
+        {{ asset_stat.label }}
         {% if asset_stat.count %}
           <span class="badge text-bg-primary rounded-pill">{{ asset_stat.count }}</span>
         {% else %}
