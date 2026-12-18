@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 2.7.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-18 18:56+0000\n"
+"POT-Creation-Date: 2026-12-18 21:36+0100\n"
 "PO-Revision-Date: 2026-12-18 18:48+0000\n"
 "Last-Translator: Matej Vadnjal <matej.vadnjal@arnes.si>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -26,7 +26,7 @@ msgstr ""
 msgid "Inventory asset management in NetBox"
 msgstr ""
 
-#: choices.py:14 template_content.py:102
+#: choices.py:14 template_content.py:49
 msgid "Stored"
 msgstr ""
 
@@ -38,19 +38,19 @@ msgstr ""
 msgid "Retired"
 msgstr ""
 
-#: choices.py:22 forms/assign.py:95 forms/assign.py:108 template_content.py:162
+#: choices.py:22 forms/assign.py:95 forms/assign.py:108 template_content.py:109
 #: templates/netbox_inventory/asset.html:165
 #: templates/netbox_inventory/asset_edit.html:35
 msgid "Device"
 msgstr ""
 
 #: choices.py:23 forms/assign.py:140 forms/assign.py:153
-#: template_content.py:168 templates/netbox_inventory/asset_edit.html:38
+#: template_content.py:115 templates/netbox_inventory/asset_edit.html:38
 msgid "Module"
 msgstr ""
 
 #: choices.py:24 forms/assign.py:207 models/assets.py:230
-#: template_content.py:174 templates/netbox_inventory/asset_edit.html:41
+#: template_content.py:121 templates/netbox_inventory/asset_edit.html:41
 msgid "Inventory Item"
 msgstr ""
 
@@ -341,18 +341,18 @@ msgid "Asset name"
 msgstr ""
 
 #: forms/assign.py:38
-#, python-brace-format
-msgid "You are not allowed to change {kind}_type"
+msgid "You are not allowed to change the hardware type."
 msgstr ""
 
-#: forms/assign.py:59
-#, python-brace-format
-msgid "{kind} type of selected {kind} does not match asset's {kind} type"
+#: forms/assign.py:59 models/assets.py:507
+msgid ""
+"Hardware type of the selected hardware does not match the asset's hardware "
+"type."
 msgstr ""
 
 #: forms/assign.py:65
 #, python-brace-format
-msgid "{kind} {hardware} already has asset assigned"
+msgid "{hardware} already has an asset assigned."
 msgstr ""
 
 #: forms/assign.py:97
@@ -421,7 +421,7 @@ msgid "Manufacturer"
 msgstr ""
 
 #: forms/bulk_edit.py:65 forms/filters.py:146 forms/models.py:53
-#: forms/reassign.py:193 models/assets.py:82 tables.py:140
+#: forms/reassign.py:193 models/assets.py:82 tables.py:139
 #: templates/netbox_inventory/asset.html:76
 #: templates/netbox_inventory/inventoryitemgroup.html:25
 msgid "Inventory Item Group"
@@ -433,7 +433,7 @@ msgstr ""
 msgid "Inventory Item Type"
 msgstr ""
 
-#: forms/bulk_edit.py:96 forms/models.py:217 models/assets.py:167 tables.py:148
+#: forms/bulk_edit.py:96 forms/models.py:217 models/assets.py:167 tables.py:147
 #: templates/netbox_inventory/asset.html:61
 msgid "Role"
 msgstr ""
@@ -462,7 +462,7 @@ msgstr ""
 
 #: forms/bulk_edit.py:171 forms/bulk_edit.py:255 forms/bulk_edit.py:285
 #: forms/bulk_edit.py:329 forms/models.py:228
-#: templates/netbox_inventory/asset_edit.html:15 views/asset.py:86
+#: templates/netbox_inventory/asset_edit.html:15 views/asset.py:79
 msgid "General"
 msgstr ""
 
@@ -660,7 +660,7 @@ msgid "Contact that accepted this delivery. It must exist when importing."
 msgstr ""
 
 #: forms/bulk_import.py:551 forms/bulk_import.py:577 forms/bulk_import.py:601
-#: tables.py:609 tables.py:697
+#: tables.py:594 tables.py:682
 #: templates/netbox_inventory/generic/baseflow.html:20
 msgid "Object Type"
 msgstr ""
@@ -857,7 +857,7 @@ msgstr ""
 msgid "Before"
 msgstr ""
 
-#: forms/filters.py:664 tables.py:708
+#: forms/filters.py:664 tables.py:693
 msgid "Time"
 msgstr ""
 
@@ -905,7 +905,7 @@ msgid "Old Asset"
 msgstr ""
 
 #: forms/reassign.py:101
-msgid "Cannot reasign the same asset as is already assigned"
+msgid "Cannot reassign the same asset as is already assigned"
 msgstr ""
 
 #: forms/reassign.py:156
@@ -1048,7 +1048,7 @@ msgstr ""
 
 #: models/assets.py:473
 msgid ""
-"Only one of device type, module type inventory item type and rack type can "
+"Only one of device type, module type, inventory item type and rack type can "
 "be set for the same asset."
 msgstr ""
 
@@ -1058,44 +1058,39 @@ msgid ""
 "set."
 msgstr ""
 
-#: models/assets.py:507
-#, python-brace-format
-msgid "{kind} type of {kind} does not match {kind} type of asset"
-msgstr ""
-
 #: models/assets.py:517
 #, python-brace-format
 msgid "Cannot set {hardware_kind} for asset that is a {asset_kind}"
 msgstr ""
 
-#: models/assets.py:534
+#: models/assets.py:537
 #, python-brace-format
 msgid "Asset with this serial number already exists: {asset}"
 msgstr ""
 
-#: models/assets.py:554
+#: models/assets.py:557
 #, python-brace-format
 msgid "Asset with this asset tag already exists: {asset}"
 msgstr ""
 
-#: models/assets.py:610
+#: models/assets.py:613
 #, python-brace-format
 msgid "Assigned delivery must belong to selected purchase ({purchase})."
 msgstr ""
 
-#: models/assets.py:623
+#: models/assets.py:626
 msgid "Warranty end date must be after warranty start date."
 msgstr ""
 
-#: models/assets.py:645
+#: models/assets.py:648
 msgid "asset"
 msgstr ""
 
-#: models/assets.py:646
+#: models/assets.py:649
 msgid "assets"
 msgstr ""
 
-#: models/assets.py:673
+#: models/assets.py:676
 msgid "Asset with this Asset Tag and no Owning Tenant already exists."
 msgstr ""
 
@@ -1154,24 +1149,19 @@ msgstr ""
 msgid "Cannot use page for this flow: {error}"
 msgstr ""
 
-#: models/audit.py:301
-#, python-brace-format
-msgid "No relation between {page_model} and {flow_model}"
-msgstr ""
-
-#: models/audit.py:344
+#: models/audit.py:340
 msgid "audit trail source"
 msgstr ""
 
-#: models/audit.py:345
+#: models/audit.py:341
 msgid "audit trail sources"
 msgstr ""
 
-#: models/audit.py:403
+#: models/audit.py:399
 msgid "audit trail"
 msgstr ""
 
-#: models/audit.py:404
+#: models/audit.py:400
 msgid "audit trails"
 msgstr ""
 
@@ -1249,8 +1239,8 @@ msgstr ""
 msgid "Import"
 msgstr ""
 
-#: navigation.py:77 tables.py:45 tables.py:89 tables.py:418 tables.py:466
-#: tables.py:510 tables.py:564 templates/netbox_inventory/delivery.html:48
+#: navigation.py:77 tables.py:44 tables.py:88 tables.py:403 tables.py:451
+#: tables.py:495 tables.py:549 templates/netbox_inventory/delivery.html:48
 #: templates/netbox_inventory/inc/asset_stats_counts.html:6
 #: templates/netbox_inventory/inventoryitemgroup.html:40
 #: templates/netbox_inventory/inventoryitemgroup.html:133
@@ -1264,7 +1254,7 @@ msgstr ""
 msgid "Asset Roles"
 msgstr ""
 
-#: navigation.py:89 tables.py:50
+#: navigation.py:89 tables.py:49
 msgid "Inventory Item Types"
 msgstr ""
 
@@ -1276,11 +1266,11 @@ msgstr ""
 msgid "Suppliers"
 msgstr ""
 
-#: navigation.py:160 tables.py:456 templates/netbox_inventory/supplier.html:32
+#: navigation.py:160 tables.py:441 templates/netbox_inventory/supplier.html:32
 msgid "Purchases"
 msgstr ""
 
-#: navigation.py:166 navigation.py:260 tables.py:461 tables.py:505
+#: navigation.py:166 navigation.py:260 tables.py:446 tables.py:490
 #: templates/netbox_inventory/purchase.html:40
 #: templates/netbox_inventory/purchase.html:66
 #: templates/netbox_inventory/supplier.html:38
@@ -1314,102 +1304,96 @@ msgstr ""
 #: navigation.py:261
 #: templates/netbox_inventory/inc/buttons/auditflow_run.html:8
 #: templates/netbox_inventory/inc/buttons/auditflow_run.html:16
-#: views/audittrail.py:110
+#: views/audittrail.py:118
 msgid "Audit"
 msgstr ""
 
 #: signals.py:42
-#, python-brace-format
 msgid ""
-"Cannot change {kind} serial and asset tag if asset is assigned. Please "
-"update via inventory > asset instead."
+"Cannot change serial and asset tag if asset is assigned. Please update via "
+"inventory > asset instead."
 msgstr ""
 
-#: tables.py:135
+#: tables.py:134
 msgid "Hardware Type"
 msgstr ""
 
-#: tables.py:153
+#: tables.py:152
 msgid "Hardware Role"
 msgstr ""
 
-#: tables.py:157
+#: tables.py:156
 msgid "Installed Site"
 msgstr ""
 
-#: tables.py:161 templates/netbox_inventory/asset.html:141
+#: tables.py:160 templates/netbox_inventory/asset.html:141
 msgid "Installed Location"
 msgstr ""
 
-#: tables.py:165
+#: tables.py:164
 msgid "Installed Rack"
 msgstr ""
 
-#: tables.py:169
+#: tables.py:168
 msgid "Installed Device"
 msgstr ""
 
-#: tables.py:192 tables.py:553
+#: tables.py:191 tables.py:538
 msgid "Purchase Date"
 msgstr ""
 
-#: tables.py:196 tables.py:549
+#: tables.py:195 tables.py:534
 msgid "Delivery Date"
 msgstr ""
 
-#: tables.py:200
+#: tables.py:199
 msgid "Current Site"
 msgstr ""
 
-#: tables.py:205
+#: tables.py:204
 msgid "Current Location"
 msgstr ""
 
-#: tables.py:212 templates/netbox_inventory/asset.html:198
+#: tables.py:211 templates/netbox_inventory/asset.html:198
 #: templates/netbox_inventory/inc/asset_info.html:46
 msgid "Warranty remaining"
 msgstr ""
 
-#: tables.py:700
+#: tables.py:685
 msgid "Object"
 msgstr ""
 
-#: tables.py:718
+#: tables.py:703
 msgid "Auditor Username"
 msgstr ""
 
-#: tables.py:723
+#: tables.py:708
 msgid "Auditor Full Name"
 msgstr ""
 
-#: tables.py:760 tables.py:771 tables.py:782 tables.py:793
+#: tables.py:745 tables.py:756 tables.py:767 tables.py:778
 msgid "Asset Count"
 msgstr ""
 
-#: template_content.py:97 template_content.py:213
+#: template_content.py:44 template_content.py:160
 msgid "Installed"
 msgstr ""
 
-#: template_content.py:107 template_content.py:180
+#: template_content.py:54 template_content.py:127
 msgid "Total"
 msgstr ""
 
-#: template_content.py:233 template_content.py:262
+#: template_content.py:180 template_content.py:209
 msgid "Assigned"
 msgstr ""
 
-#: template_content.py:240
+#: template_content.py:187
 msgid "Owned"
 msgstr ""
 
 #: templates/netbox_inventory/asset.html:35
 #: templates/netbox_inventory/asset.html:48
 msgid "Copy to clipboard"
-msgstr ""
-
-#: templates/netbox_inventory/asset.html:71
-#, python-format
-msgid "%(kind)s Type"
 msgstr ""
 
 #: templates/netbox_inventory/asset.html:101
@@ -1438,7 +1422,8 @@ msgstr ""
 
 #: templates/netbox_inventory/asset.html:183
 #: templates/netbox_inventory/asset.html:187
-msgid "on"
+#, python-format
+msgid "on %(date)s"
 msgstr ""
 
 #: templates/netbox_inventory/asset_assign.html:4
@@ -1459,58 +1444,51 @@ msgid "Import settings"
 msgstr ""
 
 #: templates/netbox_inventory/asset_bulk_import.html:19
+#, python-format
 msgid ""
 "CSV import can automatically create objects related to each Asset being "
-"imported. This is controlled via plugin's"
+"imported. This is controlled via plugin's <a href=\"%(url)s\" "
+"target=\"_blank\">settings</a>. If a related object is missing and is not "
+"allowed to be created automatically, import will fail."
 msgstr ""
 
-#: templates/netbox_inventory/asset_bulk_import.html:21
-msgid "settings"
-msgstr ""
-
-#: templates/netbox_inventory/asset_bulk_import.html:22
-msgid ""
-"If a related object is missing and is not allowed to be created "
-"automatically, import will fail."
-msgstr ""
-
-#: templates/netbox_inventory/asset_bulk_import.html:27
+#: templates/netbox_inventory/asset_bulk_import.html:26
 msgid "Values below show your current config values."
 msgstr ""
 
-#: templates/netbox_inventory/asset_bulk_import.html:33
+#: templates/netbox_inventory/asset_bulk_import.html:32
 msgid "Object name"
 msgstr ""
 
-#: templates/netbox_inventory/asset_bulk_import.html:34
+#: templates/netbox_inventory/asset_bulk_import.html:33
 msgid "Created if missing?"
 msgstr ""
 
-#: templates/netbox_inventory/asset_bulk_import.html:35
+#: templates/netbox_inventory/asset_bulk_import.html:34
 msgid "Plugin setting name"
 msgstr ""
 
-#: templates/netbox_inventory/asset_bulk_import.html:40
+#: templates/netbox_inventory/asset_bulk_import.html:39
 msgid "Manufacturer & Device Type"
 msgstr ""
 
-#: templates/netbox_inventory/asset_bulk_import.html:45
+#: templates/netbox_inventory/asset_bulk_import.html:44
 msgid "Manufacturer & Module Type"
 msgstr ""
 
-#: templates/netbox_inventory/asset_bulk_import.html:50
-msgid "Manufacturer & InventoryItem Type"
+#: templates/netbox_inventory/asset_bulk_import.html:49
+msgid "Manufacturer & Inventory Item Type"
 msgstr ""
 
-#: templates/netbox_inventory/asset_bulk_import.html:55
+#: templates/netbox_inventory/asset_bulk_import.html:54
 msgid "Manufacturer & Rack Type"
 msgstr ""
 
-#: templates/netbox_inventory/asset_bulk_import.html:60
+#: templates/netbox_inventory/asset_bulk_import.html:59
 msgid "Supplier & Purchase"
 msgstr ""
 
-#: templates/netbox_inventory/asset_bulk_import.html:65
+#: templates/netbox_inventory/asset_bulk_import.html:64
 msgid "Owning tenant & Tenant"
 msgstr ""
 
@@ -1587,6 +1565,14 @@ msgstr ""
 msgid "Bulk Create"
 msgstr ""
 
+#: templates/netbox_inventory/inc/asset_extra_buttons.html:7
+msgid "Create hardware from asset"
+msgstr ""
+
+#: templates/netbox_inventory/inc/asset_extra_buttons.html:11
+msgid "Edit hardware assignment"
+msgstr ""
+
 #: templates/netbox_inventory/inc/asset_info.html:34
 msgid "Asset status"
 msgstr ""
@@ -1609,6 +1595,17 @@ msgstr ""
 #: templates/netbox_inventory/inventoryitemgroup.html:70
 #: templates/netbox_inventory/inventoryitemgroup.html:104
 msgid "No assets found"
+msgstr ""
+
+#: templates/netbox_inventory/inc/warranty_progressbar.html:9
+#: templates/netbox_inventory/inc/warranty_progressbar.html:34
+#, python-format
+msgid "Expired %(expires)s ago"
+msgstr ""
+
+#: templates/netbox_inventory/inc/warranty_progressbar.html:40
+#, python-format
+msgid "Starts in %(starts)s"
 msgstr ""
 
 #: templates/netbox_inventory/inventoryitemgroup.html:16
@@ -1663,21 +1660,7 @@ msgstr ""
 msgid "Supplied Assets"
 msgstr ""
 
-#: utils.py:40
-#, python-brace-format
-msgid ""
-"netbox_inventory plugin configuration defines status {status_name}, but it "
-"is not defined in FIELD_CHOICES[\"netbox_inventory.Asset.status\"]"
-msgstr ""
-
-#: utils.py:58
-#, python-brace-format
-msgid ""
-"netbox_inventory plugin configuration defines statuses {extra_statuses}, but "
-"these are not defined in FIELD_CHOICES[\"netbox_inventory.Asset.status\"]"
-msgstr ""
-
-#: views/asset.py:96
+#: views/asset.py:89
 #, python-brace-format
 msgid "{value}: {field}: {error}"
 msgstr ""
@@ -1709,10 +1692,12 @@ msgstr ""
 msgid "No matching object found"
 msgstr ""
 
-#: views/audittrail.py:78
+#: views/audittrail.py:86
 #, python-brace-format
 msgid "Marked {count} {type} as seen"
-msgstr ""
+msgid_plural "Marked {count} {type} as seen"
+msgstr[0] ""
+msgstr[1] ""
 
 #: views/audittrailsource.py:32
 msgid "Trails"
