@@ -14,6 +14,7 @@ class NamedModel(PrimaryModel):
         verbose_name=_('name'),
         max_length=100,
         unique=True,
+        db_collation='natural_sort',
     )
 
     class Meta:
