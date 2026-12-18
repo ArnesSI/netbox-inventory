@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 2.7.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-18 21:36+0100\n"
+"POT-Creation-Date: 2026-12-18 21:44+0100\n"
 "PO-Revision-Date: 2026-12-18 18:48+0000\n"
 "Last-Translator: Matej Vadnjal <matej.vadnjal@arnes.si>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1692,6 +1692,8 @@ msgstr ""
 msgid "No matching object found"
 msgstr ""
 
+#. Translators: {type} is the object type name, singular for one
+#. object and plural otherwise.
 #: views/audittrail.py:86
 #, python-brace-format
 msgid "Marked {count} {type} as seen"

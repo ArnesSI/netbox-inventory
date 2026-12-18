@@ -80,9 +80,9 @@ class AuditTrailBulkAddView(GetReturnURLMixin, ObjectPermissionRequiredMixin, Vi
                 type_name = model._meta.verbose_name_plural
             messages.success(
                 request,
-                # Translators: {type} is the object type name, singular for one
-                # object and plural otherwise.
                 ngettext(
+                    # Translators: {type} is the object type name, singular for one
+                    # object and plural otherwise.
                     'Marked {count} {type} as seen',
                     'Marked {count} {type} as seen',
                     count,
