@@ -16,10 +16,9 @@
                     </h5>
                     <div class="card-body">
                         <p>
-                        {% blocktrans trimmed %}
+                        {% blocktrans trimmed with url="https://github.com/ArnesSI/netbox-inventory#settings" %}
                         CSV import can automatically create objects related to each Asset being imported.
-                        This is controlled via plugin's {% endblocktrans %}<a href="https://github.com/ArnesSI/netbox-inventory#settings" target="_blank">{% trans "settings" %}</a>.
-                        {% blocktrans trimmed %}
+                        This is controlled via plugin's <a href="{{ url }}" target="_blank">settings</a>.
                         If a related object is missing and is not allowed to be created automatically, import will fail.
                         {% endblocktrans %}
                         </p>
