@@ -15,3 +15,6 @@ CONFIG_SYNC_ON['netbox_inventory']['sync_hardware_serial_asset_tag'] = True
 
 CONFIG_SYNC_OFF = deepcopy(settings.PLUGINS_CONFIG)
 CONFIG_SYNC_OFF['netbox_inventory']['sync_hardware_serial_asset_tag'] = False
+
+CONFIG_UNIQUE_SERIAL_ON = deepcopy(settings.PLUGINS_CONFIG)
+CONFIG_UNIQUE_SERIAL_ON['netbox_inventory']['asset_unique_serial'] = True

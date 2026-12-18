@@ -431,6 +431,7 @@ class Asset(NamedModel, ImageAttachmentsMixin, ContactsMixin):
         self.clean_warranty_dates()
         self.validate_hardware_types()
         self.validate_hardware()
+        self.validate_unique_serial()
         self.update_status()
         return super().clean()
 
@@ -496,6 +497,20 @@ class Asset(NamedModel, ImageAttachmentsMixin, ContactsMixin):
                 raise ValidationError(
                     f'Cannot set {hw_other} for asset that is a {kind}'
                 )
+
+    def validate_unique_serial(self):
+        """
+        If enabled, ensure serial is unique across all assets.
+        """
+        if not get_plugin_setting('asset_unique_serial') or not self.serial:
+            return
+        other = (
+            Asset.objects.filter(serial__iexact=self.serial).exclude(pk=self.pk).first()
+        )
+        if other:
+            raise ValidationError(
+                {'serial': f'Asset with this serial number already exists: {other}'}
+            )
 
     def update_status(self):
         """
