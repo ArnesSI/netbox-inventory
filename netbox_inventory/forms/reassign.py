@@ -98,7 +98,7 @@ class AssetReassignMixin(forms.Form):
         self.new_asset = self.cleaned_data['assigned_asset']
         if self.old_asset == self.new_asset:
             raise ValidationError(
-                _('Cannot reasign the same asset as is already assigned')
+                _('Cannot reassign the same asset as is already assigned')
             )
         # set device/module for asset and clean/validate
         if self.old_asset:

@@ -470,7 +470,7 @@ class Asset(NamedModel, ImageAttachmentsMixin, ContactsMixin):
         ):
             raise ValidationError(
                 _(
-                    'Only one of device type, module type inventory item type and rack type '
+                    'Only one of device type, module type, inventory item type and rack type '
                     'can be set for the same asset.'
                 )
             )
