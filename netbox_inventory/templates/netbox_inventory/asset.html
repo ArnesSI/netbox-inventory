@@ -197,7 +197,7 @@
           <tr>
             <th scope="row">{% trans "Warranty remaining" %}</th>
             <td>
-              {% include warranty_progressbar with record=object %}
+              {% include "netbox_inventory/inc/warranty_progressbar.html" with record=object %}
             </td>
           </tr>
         </table>

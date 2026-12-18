@@ -1,6 +1,5 @@
 from django.db.models import Model
 from django.http import HttpRequest
-from django.template import Template
 from django.utils.translation import gettext_lazy as _
 
 from core.models import ObjectType
@@ -12,58 +11,6 @@ from .utils import query_located
 #
 # Assets
 #
-
-WARRANTY_PROGRESSBAR = """
-{% load i18n %}
-{% with record.warranty_progress as wp %}
-{% with record.warranty_remaining as wr %}
-{% with settings.PLUGINS_CONFIG.netbox_inventory.asset_warranty_expire_warning_days as wthresh %}
-
-{% if wp is None and wr.days <= 0 %}
-  <div class="progress" role="progressbar">
-    <div class="progress-bar progress-bar-striped text-bg-danger" style="width:100%;">
-      {% blocktrans with expires=record.warranty_end|timesince|split:','|first %}Expired {{ expires }} ago{% endblocktrans %}
-    </div>
-  </div>
-{% elif wp is None and wr.days > 0 %}
-  <div class="progress" role="progressbar">
-    <div class="progress-bar progress-bar-striped text-bg-{% if wthresh and wr.days < wthresh %}warning{% else %}success{% endif %}" style="width:100%;">
-      {{ record.warranty_end|timeuntil|split:','|first }}
-    </div>
-  </div>
-{% elif wp is None %}
-    {{ ""|placeholder }}
-{% else %}
-
-<div
-  class="progress"
-  role="progressbar"
-  aria-valuemin="0"
-  aria-valuemax="100"
-  aria-valuenow="{% if wp < 0 %}0{% else %}{{ wp }}{% endif %}"
->
-  <div
-    class="progress-bar text-bg-{% if wp >= 100 %}danger{% elif wthresh and wr.days < wthresh %}warning{% else %}success{% endif %}"
-    style="width: {% if wp < 0 %}0%{% else %}{{ wp }}%{% endif %};"
-  ></div>
-  {% if record.warranty_progress >= 100 %}
-    <span class="justify-content-center d-flex align-items-center position-absolute text-light w-100 h-100">{% blocktrans with expires=record.warranty_end|timesince|split:','|first %}Expired {{ expires }} ago{% endblocktrans %}</span>
-  {% elif record.warranty_progress >= 35 %}
-    <span class="justify-content-center d-flex align-items-center position-absolute text-body-emphasis w-100 h-100">{{ record.warranty_end|timeuntil|split:','|first }}</span>
-  {% elif record.warranty_progress >= 0 %}
-    <span class="justify-content-center d-flex align-items-center position-absolute text-body-emphasis w-100 h-100">{{ record.warranty_end|timeuntil|split:','|first }}</span>
-  {% else %}
-    <span class="justify-content-center d-flex align-items-center position-absolute text-body-emphasis w-100 h-100">{% blocktrans with starts=record.warranty_start|timeuntil|split:','|first %}Starts in {{ starts }}{% endblocktrans %}</span>
-  {% endif %}
-</div>
-
-{% endif %}
-{% endwith wthresh %}
-{% endwith wr %}
-{% endwith wp %}
-"""
-
-
 class AssetInfoExtension(PluginTemplateExtension):
     def left_page(self):
         object = self.context.get('object')
@@ -74,7 +21,6 @@ class AssetInfoExtension(PluginTemplateExtension):
             .first()
         )
         context = {'asset': asset}
-        context['warranty_progressbar'] = Template(WARRANTY_PROGRESSBAR)
         return self.render(
             'netbox_inventory/inc/asset_info.html', extra_context=context
         )

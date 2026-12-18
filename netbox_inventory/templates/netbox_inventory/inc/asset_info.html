@@ -45,7 +45,7 @@
     <tr>
       <th>{% trans "Warranty remaining" %}</th>
       <td>
-        {% include warranty_progressbar with record=asset %}
+        {% include "netbox_inventory/inc/warranty_progressbar.html" with record=asset %}
       </td>
     </tr>
   </table>

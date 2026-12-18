@@ -13,7 +13,6 @@ from tenancy.tables import ContactsColumnMixin
 from utilities.tables import register_table_column
 
 from .models import *
-from .template_content import WARRANTY_PROGRESSBAR
 
 __all__ = (
     'AssetRoleTable',
@@ -206,7 +205,7 @@ class AssetTable(ContactsColumnMixin, PrimaryModelTable):
         orderable=False,
     )
     warranty_progress = columns.TemplateColumn(
-        template_code=WARRANTY_PROGRESSBAR,
+        template_code='{% include "netbox_inventory/inc/warranty_progressbar.html" %}',
         order_by='warranty_end',
         # orderable=False,
         verbose_name=_('Warranty remaining'),
