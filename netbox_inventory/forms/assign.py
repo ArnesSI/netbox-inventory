@@ -35,7 +35,7 @@ class AssetAssignMixin(forms.Form):
         hardware_type = self.cleaned_data[f'{kind}_type']
         if getattr(self.instance, f'{kind}_type') != hardware_type:
             raise forms.ValidationError(
-                _('You are not allowed to change {kind}_type').format(kind=kind)
+                _('You are not allowed to change the hardware type.')
             )
         return hardware_type
 
@@ -56,14 +56,14 @@ class AssetAssignMixin(forms.Form):
             ):
                 raise forms.ValidationError(
                     _(
-                        "{kind} type of selected {kind} does not match asset's {kind} type"
-                    ).format(kind=kind)
+                        "Hardware type of the selected hardware does not match the asset's hardware type."
+                    )
                 )
 
             if Asset.objects.filter(**{kind: hardware}).exists():
                 raise forms.ValidationError(
-                    _('{kind} {hardware} already has asset assigned').format(
-                        kind=kind, hardware=hardware
+                    _('{hardware} already has an asset assigned.').format(
+                        hardware=hardware
                     )
                 )
 

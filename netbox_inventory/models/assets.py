@@ -504,8 +504,8 @@ class Asset(NamedModel, ImageAttachmentsMixin, ContactsMixin):
                     raise ValidationError(
                         {
                             kind: _(
-                                '{kind} type of {kind} does not match {kind} type of asset'
-                            ).format(kind=kind)
+                                'Hardware type of the selected hardware does not match the asset\'s hardware type.'
+                            )
                         }
                     )
         # ensure only one hardware is set and that it is correct kind
@@ -515,7 +515,10 @@ class Asset(NamedModel, ImageAttachmentsMixin, ContactsMixin):
                 raise ValidationError(
                     _(
                         'Cannot set {hardware_kind} for asset that is a {asset_kind}'
-                    ).format(hardware_kind=hw_other, asset_kind=kind)
+                    ).format(
+                        hardware_kind=dict(HardwareKindChoices)[hw_other],
+                        asset_kind=self.get_kind_display()
+                    )
                 )
 
     def validate_unique_serial(self):

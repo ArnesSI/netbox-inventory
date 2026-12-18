@@ -39,9 +39,9 @@ def prevent_update_serial_asset_tag(instance, **kwargs):
     ):
         raise AbortRequest(
             _(
-                'Cannot change {kind} serial and asset tag if asset is assigned. '
+                'Cannot change serial and asset tag if asset is assigned. '
                 'Please update via inventory > asset instead.'
-            ).format(kind=asset.kind)
+            )
         )
 
 

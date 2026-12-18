@@ -68,7 +68,7 @@
             </td>
           </tr>
           <tr>
-            <th scope="row">{% blocktrans with kind=object.get_kind_display %}{{ kind }} Type{% endblocktrans %}</th>
+            <th scope="row">{{ object.hardware_type|meta:"verbose_name"|bettertitle }}</th>
             <td><a href="{{object.hardware_type.get_absolute_url}}">{{ object.hardware_type.manufacturer }} {{ object.hardware_type }}</a></td>
           </tr>
           {% if object.kind == 'inventoryitem' %}
@@ -180,11 +180,11 @@
           </tr>
           <tr>
             <th scope="row">{% trans "Purchase" %}</th>
-            <td>{{ object.purchase|linkify|placeholder }}{% if object.purchase.date %} {% trans "on" %} {{ object.purchase.date|isodate }}{% endif %}</td>
+            <td>{{ object.purchase|linkify|placeholder }}{% if object.purchase.date %} {% blocktrans with date=object.purchase.date|isodate %}on {{ date }}{% endblocktrans %}{% endif %}</td>
           </tr>
           <tr>
             <th scope="row">{% trans "Delivery" %}</th>
-            <td>{{ object.delivery|linkify:'name'|placeholder }}{% if object.delivery.date %} {% trans "on" %} {{ object.delivery.date|isodate }}{% endif %}</td>
+            <td>{{ object.delivery|linkify:'name'|placeholder }}{% if object.delivery.date %} {% blocktrans with date=object.delivery.date|isodate %}on {{ date }}{% endblocktrans %}{% endif %}</td>
           </tr>
           <tr>
             <th scope="row">{% trans "Warranty start" %}</th>
