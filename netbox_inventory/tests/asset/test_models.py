@@ -4,8 +4,14 @@ from django.test import TestCase, override_settings
 from dcim.models import Device, DeviceRole, DeviceType, Manufacturer, Site
 from utilities.exceptions import AbortRequest
 
-from ..settings import CONFIG_SYNC_OFF, CONFIG_SYNC_ON
-from netbox_inventory.models import Asset, Delivery, Purchase, Supplier
+from ..settings import CONFIG_SYNC_OFF, CONFIG_SYNC_ON, CONFIG_UNIQUE_SERIAL_ON
+from netbox_inventory.models import (
+    Asset,
+    Delivery,
+    InventoryItemType,
+    Purchase,
+    Supplier,
+)
 
 
 class TestAssetModel(TestCase):
@@ -39,6 +45,11 @@ class TestAssetModel(TestCase):
         )
         self.device_type1 = DeviceType.objects.create(
             manufacturer=self.manufacturer1, model='device_type1', slug='device_type1'
+        )
+        self.inventoryitem_type1, _ = InventoryItemType.objects.get_or_create(
+            manufacturer=self.manufacturer1,
+            model='inventoryitem_type1',
+            slug='inventoryitem_type1',
         )
         self.role1 = DeviceRole.objects.create(name='role1', slug='role1')
         self.asset1 = Asset.objects.create(
@@ -212,3 +223,70 @@ class TestAssetModel(TestCase):
         self.delivery1.save()
         self.asset1.refresh_from_db()
         self.assertEqual(self.asset1.purchase, self.purchase2)
+
+    @override_settings(PLUGINS_CONFIG=CONFIG_UNIQUE_SERIAL_ON)
+    def test_unique_serial_on_duplicate(self):
+        """
+        Test that creating asset with same serial raises ValidationError
+        """
+        asset = Asset(
+            serial='ASSET1',
+            status='stored',
+            inventoryitem_type=self.inventoryitem_type1,
+        )
+        with self.assertRaises(ValidationError) as cm:
+            asset.full_clean()
+        self.assertIn('serial', cm.exception.message_dict)
+
+    @override_settings(PLUGINS_CONFIG=CONFIG_UNIQUE_SERIAL_ON)
+    def test_unique_serial_on_self(self):
+        """
+        Test that editing an existing asset does not prevent save
+        """
+        self.asset1.snapshot()
+        self.asset1.serial = 'ASSET1'
+        self.asset1.full_clean()
+
+    @override_settings(PLUGINS_CONFIG=CONFIG_UNIQUE_SERIAL_ON)
+    def test_unique_serial_on_blank(self):
+        """
+        Test that assets without serial are not checked
+        """
+        asset = Asset(
+            serial=None,
+            status='stored',
+            inventoryitem_type=self.inventoryitem_type1,
+        )
+        asset.full_clean()
+        asset.save()
+        asset = Asset(
+            serial=None,
+            status='stored',
+            inventoryitem_type=self.inventoryitem_type1,
+        )
+        asset.full_clean()
+
+    @override_settings(PLUGINS_CONFIG=CONFIG_UNIQUE_SERIAL_ON)
+    def test_unique_serial_on_unique(self):
+        """
+        Test different serial is allowed
+        """
+        asset = Asset(
+            serial='assetX',
+            status='stored',
+            inventoryitem_type=self.inventoryitem_type1,
+        )
+        asset.full_clean()
+        asset.save()
+
+    def test_unique_serial_off(self):
+        """
+        Test the same serial on another hardware type is allowed
+        """
+        asset = Asset(
+            serial='asset1',
+            status='stored',
+            inventoryitem_type=self.inventoryitem_type1,
+        )
+        asset.full_clean()
+        asset.save()

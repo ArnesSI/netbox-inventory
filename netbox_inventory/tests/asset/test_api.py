@@ -1,5 +1,6 @@
 from copy import copy
 
+from django.test import override_settings
 from rest_framework import status
 
 from core.models import ObjectType
@@ -18,6 +19,7 @@ from utilities.testing import APIViewTestCases, disable_warnings
 
 from ...models import Asset, Delivery, InventoryItemType, Purchase, Supplier
 from ..custom import APITestCase
+from ..settings import CONFIG_UNIQUE_SERIAL_ON
 
 
 class AssetTest(
@@ -137,6 +139,27 @@ class AssetTest(
         instance = self._get_queryset().get(pk=response.data['id'])
         self.assertEqual(instance.serial, None)
         self.assertEqual(instance.asset_tag, None)
+
+    @override_settings(PLUGINS_CONFIG=CONFIG_UNIQUE_SERIAL_ON)
+    def test_unique_serial_duplicate(self):
+        """
+        with asset_unique_serial enabled, serial already used by an asset of
+        another hardware type is rejected
+        """
+        # Add object-level permission
+        obj_perm = ObjectPermission(name='Test permission', actions=['add'])
+        obj_perm.save()
+        obj_perm.users.add(self.user)
+        obj_perm.object_types.add(ObjectType.objects.get_for_model(self.model))
+
+        create_data = copy(self.create_data[1])
+        create_data['serial'] = 'ASSET1'
+        response = self.client.post(
+            self._get_list_url(), create_data, format='json', **self.header
+        )
+        with disable_warnings('django.request'):
+            self.assertHttpStatus(response, status.HTTP_400_BAD_REQUEST)
+        self.assertIn('serial', response.data)
 
     @classmethod
     def setUpTestData(cls):
