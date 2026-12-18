@@ -1,5 +1,4 @@
 from django.db import IntegrityError
-from django.template import Template
 from django.utils.translation import gettext as _
 
 from netbox.views import generic

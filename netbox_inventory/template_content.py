@@ -8,6 +8,7 @@ from netbox.plugins import PluginTemplateExtension
 from .models import Asset, AuditFlow
 from .utils import query_located
 
+
 #
 # Assets
 #
