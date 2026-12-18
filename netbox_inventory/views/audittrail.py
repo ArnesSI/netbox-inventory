@@ -58,14 +58,15 @@ class AuditTrailBulkAddView(GetReturnURLMixin, ObjectPermissionRequiredMixin, Vi
 
     def post(self, request: HttpRequest) -> HttpResponse:
         object_type = get_object_or_404(
-            ObjectType,
+            ObjectType.objects.public(),
             pk=request.POST.get('object_type_id'),
         )
         model = object_type.model_class()
+        queryset = model.objects.restrict(request.user, 'view')
 
         with transaction.atomic():
             count = 0
-            for obj in model.objects.filter(
+            for obj in queryset.filter(
                 pk__in=request.POST.getlist('pk'),
             ):
                 models.AuditTrail.objects.create(object=obj)

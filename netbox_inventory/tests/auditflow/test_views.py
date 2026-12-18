@@ -7,6 +7,7 @@ from django.urls import reverse
 
 from core.models import ObjectType
 from dcim.models import DeviceType, Location, Manufacturer, Site
+from users.models import ObjectPermission
 from utilities.object_types import object_type_identifier
 from utilities.testing import TestCase, ViewTestCases, post_data
 
@@ -263,6 +264,7 @@ class AuditFlowRunTest(AuditFlowTestDataMixin, MessagesTestMixin, TestCase):
         )
 
     def test_audit_trail_button(self) -> None:
+        self.add_permissions('netbox_inventory.view_asset')
         self.add_permissions('netbox_inventory.add_audittrail')
         self.add_permissions('netbox_inventory.delete_audittrail')
 
@@ -372,6 +374,7 @@ class AuditFlowRunTest(AuditFlowTestDataMixin, MessagesTestMixin, TestCase):
                 self.assertIsNotNone(asset.audit_trail)
 
     def test_quick_search_mark_seen(self) -> None:
+        self.add_permissions('netbox_inventory.view_asset')
         self.add_permissions('netbox_inventory.add_audittrail')
         self.add_permissions('netbox_inventory.change_asset')
 
@@ -471,3 +474,114 @@ class AuditFlowRunTest(AuditFlowTestDataMixin, MessagesTestMixin, TestCase):
                 messages.Message(messages.ERROR, 'No matching object found'),
             ],
         )
+
+    def test_run_constrained_permission(self) -> None:
+        """
+        Objects the user is not permitted to view must neither be listed nor be
+        matched by the quick search.
+        """
+        self.add_permissions('netbox_inventory.add_audittrail')
+        self.add_permissions('netbox_inventory.change_asset')
+
+        sites = Site.objects.order_by('name')
+        locations = (
+            Location(
+                site=sites[0],
+                name='Location 1',
+                slug='location-1',
+                status='active',
+            ),
+            Location(
+                site=sites[1],
+                name='Location 2',
+                slug='location-2',
+                status='active',
+            ),
+        )
+        for location in locations:
+            location.full_clean()
+            location.save()
+
+        manufacturer = Manufacturer.objects.create(
+            name='manufacturer 1',
+            slug='manufacturer-1',
+        )
+        device_type = DeviceType.objects.create(
+            manufacturer=manufacturer,
+            model='DeviceType 1',
+            slug='devicetype-1',
+        )
+
+        assets = (
+            Asset(
+                asset_tag='visible',
+                serial='visible',
+                status='stored',
+                device_type=device_type,
+                storage_location=locations[0],
+            ),
+            Asset(
+                asset_tag='hidden1',
+                serial='hidden1',
+                status='stored',
+                device_type=device_type,
+                storage_location=locations[0],
+            ),
+            Asset(
+                asset_tag='hidden2',
+                serial='hidden2',
+                status='stored',
+                device_type=device_type,
+                storage_location=locations[1],
+            ),
+        )
+        Asset.objects.bulk_create(assets)
+
+        obj_perm = ObjectPermission(
+            name='Constrained asset view',
+            constraints={'asset_tag': 'visible'},
+            actions=['view'],
+        )
+        obj_perm.save()
+        obj_perm.users.add(self.user)
+        obj_perm.object_types.add(ObjectType.objects.get_for_model(Asset))
+
+        audit_flow = AuditFlow.objects.first()
+
+        # Only the permitted asset is listed.
+        response = self._run_audit_flow(audit_flow, sites[0])
+        self.assertEqual(
+            [asset.pk for asset in response.context['table'].data],
+            [assets[0].pk],
+        )
+
+        # Hidden asset at the audit location: not marked as seen.
+        response = self._run_audit_flow(
+            audit_flow,
+            sites[0],
+            method='post',
+            data=post_data({'q': 'hidden1'}),
+        )
+        self.assertFalse(AuditTrail.objects.exists())
+        self.assertMessages(
+            response,
+            [messages.Message(messages.ERROR, 'No matching object found')],
+        )
+
+        # Hidden asset at another location: no redirect to its edit form.
+        response = self._run_audit_flow(
+            audit_flow,
+            sites[0],
+            method='post',
+            data=post_data({'q': 'hidden2'}),
+        )
+        self.assertFalse(AuditTrail.objects.exists())
+
+        # Permitted asset can still be marked as seen.
+        self._run_audit_flow(
+            audit_flow,
+            sites[0],
+            method='post',
+            data=post_data({'q': 'visible'}),
+        )
+        self.assertEqual(AuditTrail.objects.get().object, assets[0])
