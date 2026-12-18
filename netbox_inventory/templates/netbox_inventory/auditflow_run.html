@@ -40,11 +40,6 @@
     {% csrf_token %}
     {{ block.super }}
   </form>
-  <script>
-    window.addEventListener('DOMContentLoaded', function () {
-      const input = document.getElementById('quicksearch');
-      if (input) input.focus();
-    });
-  </script>
+  {% include 'netbox_inventory/inc/autofocus.html' with element_id='quicksearch' %}
 {% endblock table_controls %}
 

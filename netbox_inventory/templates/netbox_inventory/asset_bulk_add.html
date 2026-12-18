@@ -18,3 +18,6 @@
     {{ block.super }}
   {% endwith %}
 {% endblock %}
+
+{# serial is disabled in bulk add; skip asset_edit.html's autofocus #}
+{% block javascript %}{% endblock %}

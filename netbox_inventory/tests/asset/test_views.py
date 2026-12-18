@@ -189,6 +189,38 @@ class AssetTestCase(
         self.assertEqual(len(assets), 1)
         self.assertEqual(assets.first().purchase, purchase1)
 
+    @override_settings(EXEMPT_VIEW_PERMISSIONS=['*'])
+    def test_serial_autofocus(self):
+        """
+        new asset forms (incl. "Create & Add Another") focus the serial field;
+        edit and bulk add forms do not
+        """
+        obj_perm = ObjectPermission(
+            name='test-asset-autofocus permission', actions=['add', 'change']
+        )
+        obj_perm.save()
+        obj_perm.users.add(self.user)
+        obj_perm.object_types.add(ObjectType.objects.get_for_model(self.model))
+
+        autofocus = "getElementById('id_serial')"
+
+        response = self.client.get(self._get_url('add'))
+        self.assertHttpStatus(response, 200)
+        self.assertContains(response, autofocus)
+
+        # what the "Create & Add Another" redirect looks like
+        response = self.client.get(self._get_url('add') + '?status=stored')
+        self.assertHttpStatus(response, 200)
+        self.assertContains(response, autofocus)
+
+        response = self.client.get(self._get_url('edit', Asset.objects.first()))
+        self.assertHttpStatus(response, 200)
+        self.assertNotContains(response, autofocus)
+
+        response = self.client.get(self._get_url('bulk_add'))
+        self.assertHttpStatus(response, 200)
+        self.assertNotContains(response, autofocus)
+
 
 class AssetBulkAddTestCase(
     ModelViewTestCase,
