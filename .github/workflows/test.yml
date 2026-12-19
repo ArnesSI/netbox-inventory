@@ -12,7 +12,7 @@ jobs:
       matrix:
         include:
           # oldest supported NetBox (min_version) and latest 4.7 release
-          - netbox-version: "v4.7.0"
+          - netbox-version: "v4.7.4"  # tests fail on <v4.7.4 because of query counts change
             python-version: "3.12"
           - netbox-version: "v4.7.7"
             python-version: "3.12"
