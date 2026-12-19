@@ -10,7 +10,14 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        netbox-version: ["v4.7.2"]
+        include:
+          # oldest supported NetBox (min_version) and latest 4.7 release
+          - netbox-version: "v4.7.0"
+            python-version: "3.12"
+          - netbox-version: "v4.7.7"
+            python-version: "3.12"
+          - netbox-version: "v4.7.7"
+            python-version: "3.14"
     services:
       redis:
         image: redis
@@ -31,14 +38,14 @@ jobs:
 
     steps:
       - name: Checkout repo
-        uses: actions/checkout@main
+        uses: actions/checkout@v6
         with:
           path: netbox-inventory
 
-      - name: Set up Python
-        uses: actions/setup-python@main
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v6
         with:
-          python-version: "3.12"
+          python-version: ${{ matrix.python-version }}
 
       - name: Checkout netbox ${{ matrix.netbox-version }}
         uses: actions/checkout@v6
