@@ -1,0 +1,7 @@
+{# Focuses the element with id `element_id` once the DOM is ready. #}
+<script>
+  window.addEventListener('DOMContentLoaded', function () {
+    const el = document.getElementById('{{ element_id|escapejs }}');
+    if (el) el.focus();
+  });
+</script>

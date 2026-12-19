@@ -119,3 +119,11 @@
     {% endif %}
 
 {% endblock %}
+
+{% block javascript %}
+  {{ block.super }}
+  {# outside block form: HTMX re-renders #form_fields and would re-run the script #}
+  {% if not object.pk %}
+    {% include 'netbox_inventory/inc/autofocus.html' with element_id='id_serial' %}
+  {% endif %}
+{% endblock javascript %}
