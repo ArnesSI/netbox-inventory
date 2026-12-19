@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 2.7.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-18 21:44+0100\n"
+"POT-Creation-Date: 2026-12-19 16:17+0100\n"
 "PO-Revision-Date: 2026-12-18 18:48+0000\n"
 "Last-Translator: Matej Vadnjal <matej.vadnjal@arnes.si>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -76,7 +76,7 @@ msgstr ""
 msgid "Parent group (ID)"
 msgstr ""
 
-#: filtersets.py:68 filtersets.py:126 filtersets.py:258
+#: filtersets.py:68 filtersets.py:126 filtersets.py:260
 msgid "Inventory item group (ID)"
 msgstr ""
 
@@ -88,7 +88,7 @@ msgstr ""
 msgid "Asset role ancestor (ID)"
 msgstr ""
 
-#: filtersets.py:115 filtersets.py:173
+#: filtersets.py:115 filtersets.py:175
 msgid "Manufacturer (ID)"
 msgstr ""
 
@@ -100,239 +100,239 @@ msgstr ""
 msgid "Asset role (ID)"
 msgstr ""
 
-#: filtersets.py:165
+#: filtersets.py:167
 msgid "Asset role (slug)"
 msgstr ""
 
-#: filtersets.py:169 forms/filters.py:233
+#: filtersets.py:171 forms/filters.py:233
 msgid "Type of hardware"
 msgstr ""
 
-#: filtersets.py:177
+#: filtersets.py:179
 msgid "Manufacturer (name)"
 msgstr ""
 
-#: filtersets.py:182
+#: filtersets.py:184
 msgid "Device (name)"
 msgstr ""
 
-#: filtersets.py:187
+#: filtersets.py:189
 msgid "Device (ID)"
 msgstr ""
 
-#: filtersets.py:192
+#: filtersets.py:194
 msgid "Device type (ID)"
 msgstr ""
 
-#: filtersets.py:197
+#: filtersets.py:199
 msgid "Device type (slug)"
 msgstr ""
 
-#: filtersets.py:202
+#: filtersets.py:204
 msgid "Device type (model)"
 msgstr ""
 
-#: filtersets.py:207
+#: filtersets.py:209
 msgid "Device role (ID)"
 msgstr ""
 
-#: filtersets.py:212
+#: filtersets.py:214
 msgid "Device role (slug)"
 msgstr ""
 
-#: filtersets.py:217
+#: filtersets.py:219
 msgid "Module (ID)"
 msgstr ""
 
-#: filtersets.py:222
+#: filtersets.py:224
 msgid "Module type (ID)"
 msgstr ""
 
-#: filtersets.py:227
+#: filtersets.py:229
 msgid "Module type (model)"
 msgstr ""
 
-#: filtersets.py:232
+#: filtersets.py:234
 msgid "Inventory item (name)"
 msgstr ""
 
-#: filtersets.py:237
+#: filtersets.py:239
 msgid "Inventory item (ID)"
 msgstr ""
 
-#: filtersets.py:242
+#: filtersets.py:244
 msgid "Inventory item type (ID)"
 msgstr ""
 
-#: filtersets.py:247
+#: filtersets.py:249
 msgid "Inventory item type (slug)"
 msgstr ""
 
-#: filtersets.py:252
+#: filtersets.py:254
 msgid "Inventory item type (model)"
 msgstr ""
 
-#: filtersets.py:263
+#: filtersets.py:265
 msgid "Inventory item group (name)"
 msgstr ""
 
-#: filtersets.py:268
+#: filtersets.py:270
 msgid "Inventory item role (ID)"
 msgstr ""
 
-#: filtersets.py:273
+#: filtersets.py:275
 msgid "Inventory item role (slug)"
 msgstr ""
 
-#: filtersets.py:278
+#: filtersets.py:280
 msgid "Rack (name)"
 msgstr ""
 
-#: filtersets.py:283
+#: filtersets.py:285
 msgid "Rack (ID)"
 msgstr ""
 
-#: filtersets.py:288
+#: filtersets.py:290
 msgid "Rack type (ID)"
 msgstr ""
 
-#: filtersets.py:293
+#: filtersets.py:295
 msgid "Rack type (slug)"
 msgstr ""
 
-#: filtersets.py:298
+#: filtersets.py:300
 msgid "Rack type (model)"
 msgstr ""
 
-#: filtersets.py:303
+#: filtersets.py:305
 msgid "Rack role (ID)"
 msgstr ""
 
-#: filtersets.py:308
+#: filtersets.py:310
 msgid "Rack role (slug)"
 msgstr ""
 
-#: filtersets.py:312 forms/filters.py:294
+#: filtersets.py:314 forms/filters.py:294
 msgid "Is assigned to hardware"
 msgstr ""
 
-#: filtersets.py:317
+#: filtersets.py:319
 msgid "Tenant (ID)"
 msgstr ""
 
-#: filtersets.py:323
+#: filtersets.py:325
 msgid "Tenant (slug)"
 msgstr ""
 
-#: filtersets.py:328
+#: filtersets.py:330
 msgid "Tenant (name)"
 msgstr ""
 
-#: filtersets.py:333
+#: filtersets.py:335
 msgid "Owning tenant (ID)"
 msgstr ""
 
-#: filtersets.py:339
+#: filtersets.py:341
 msgid "Owning tenant (slug)"
 msgstr ""
 
-#: filtersets.py:344
+#: filtersets.py:346
 msgid "Owning tenant (name)"
 msgstr ""
 
-#: filtersets.py:349
+#: filtersets.py:351
 msgid "Delivery (ID)"
 msgstr ""
 
-#: filtersets.py:354
+#: filtersets.py:356
 msgid "Delivery (name)"
 msgstr ""
 
-#: filtersets.py:359 filtersets.py:633
+#: filtersets.py:361 filtersets.py:635
 msgid "Purchase (ID)"
 msgstr ""
 
-#: filtersets.py:364
+#: filtersets.py:366
 msgid "Purchase (name)"
 msgstr ""
 
-#: filtersets.py:369 filtersets.py:609 filtersets.py:638
+#: filtersets.py:371 filtersets.py:611 filtersets.py:640
 msgid "Supplier (ID)"
 msgstr ""
 
-#: filtersets.py:374
+#: filtersets.py:376
 msgid "Supplier (name)"
 msgstr ""
 
-#: filtersets.py:385
+#: filtersets.py:387
 msgid "Storage site (ID)"
 msgstr ""
 
-#: filtersets.py:391
+#: filtersets.py:393
 msgid "Storage location (ID)"
 msgstr ""
 
-#: filtersets.py:395
+#: filtersets.py:397
 msgid "Installed site (slug)"
 msgstr ""
 
-#: filtersets.py:400
+#: filtersets.py:402
 msgid "Installed site (ID)"
 msgstr ""
 
-#: filtersets.py:405
+#: filtersets.py:407
 msgid "Installed location (ID)"
 msgstr ""
 
-#: filtersets.py:410
+#: filtersets.py:412
 msgid "Installed rack (ID)"
 msgstr ""
 
-#: filtersets.py:415
+#: filtersets.py:417
 msgid "Installed device (ID)"
 msgstr ""
 
-#: filtersets.py:420
+#: filtersets.py:422
 msgid "Installed device (name)"
 msgstr ""
 
-#: filtersets.py:425
+#: filtersets.py:427
 msgid "Located site (ID)"
 msgstr ""
 
-#: filtersets.py:430
+#: filtersets.py:432
 msgid "Located location (ID)"
 msgstr ""
 
-#: filtersets.py:435 filtersets.py:440
+#: filtersets.py:437 filtersets.py:442
 msgid "Any tenant (slug)"
 msgstr ""
 
-#: filtersets.py:557
+#: filtersets.py:559
 msgid "Has an asset assigned"
 msgstr ""
 
-#: filtersets.py:643
+#: filtersets.py:645
 msgid "Contact Group (ID)"
 msgstr ""
 
-#: filtersets.py:648
+#: filtersets.py:650
 msgid "Contact (ID)"
 msgstr ""
 
-#: filtersets.py:708
+#: filtersets.py:710
 msgid "Assigned Audit Flow (ID)"
 msgstr ""
 
-#: filtersets.py:721
+#: filtersets.py:723
 msgid "Audit Flow Page (ID)"
 msgstr ""
 
-#: filtersets.py:762
+#: filtersets.py:764
 msgid "Source (ID)"
 msgstr ""
 
-#: filtersets.py:768
+#: filtersets.py:770
 msgid "Source (slug)"
 msgstr ""
 
