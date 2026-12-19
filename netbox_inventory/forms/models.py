@@ -41,7 +41,7 @@ class InventoryItemGroupForm(PrimaryModelForm):
     parent = DynamicModelChoiceField(
         queryset=InventoryItemGroup.objects.all(),
         required=False,
-        label='Parent',
+        label=_('Parent'),
     )
 
     fieldsets = (
@@ -50,7 +50,7 @@ class InventoryItemGroupForm(PrimaryModelForm):
             'parent',
             'description',
             'tags',
-            name='Inventory Item Group',
+            name=_('Inventory Item Group'),
         ),
     )
 
@@ -70,7 +70,7 @@ class AssetRoleForm(PrimaryModelForm):
     parent = DynamicModelChoiceField(
         queryset=AssetRole.objects.all(),
         required=False,
-        label='Parent Role',
+        label=_('Parent Role'),
     )
 
     fieldsets = (
@@ -81,7 +81,7 @@ class AssetRoleForm(PrimaryModelForm):
             'color',
             'description',
             'tags',
-            name='Asset Role',
+            name=_('Asset Role'),
         ),
     )
 
@@ -103,7 +103,7 @@ class InventoryItemTypeForm(PrimaryModelForm):
     inventoryitem_group = DynamicModelChoiceField(
         queryset=InventoryItemGroup.objects.all(),
         required=False,
-        label='Inventory item group',
+        label=_('Inventory item group'),
     )
 
     fieldsets = (
@@ -115,7 +115,7 @@ class InventoryItemTypeForm(PrimaryModelForm):
             'part_number',
             'inventoryitem_group',
             'tags',
-            name='Inventory Item Type',
+            name=_('Inventory Item Type'),
         ),
     )
 
@@ -165,7 +165,7 @@ class AssetForm(PrimaryModelForm):
         query_params={
             'manufacturer_id': '$manufacturer',
         },
-        label='Inventory item type',
+        label=_('Inventory item type'),
     )
     rack_type = DynamicModelChoiceField(
         queryset=RackType.objects.all(),
@@ -214,7 +214,7 @@ class AssetForm(PrimaryModelForm):
         queryset=AssetRole.objects.all(),
         required=False,
         null_option='None',
-        label='Role',
+        label=_('Role'),
     )
 
     fieldsets = (
@@ -225,7 +225,7 @@ class AssetForm(PrimaryModelForm):
             'tags',
             'status',
             'role',
-            name='General'
+            name=_('General')
         ),
         FieldSet(
             'serial',
@@ -234,7 +234,7 @@ class AssetForm(PrimaryModelForm):
             'module_type',
             'inventoryitem_type',
             'rack_type',
-            name='Hardware',
+            name=_('Hardware'),
         ),
         FieldSet(
             'owning_tenant',
@@ -242,10 +242,10 @@ class AssetForm(PrimaryModelForm):
             'delivery',
             'warranty_start',
             'warranty_end',
-            name='Purchase',
+            name=_('Purchase'),
         ),
-        FieldSet('tenant', name='Assigned to'),
-        FieldSet('storage_site', 'storage_location', name='Location'),
+        FieldSet('tenant', name=_('Assigned to')),
+        FieldSet('storage_site', 'storage_location', name=_('Location')),
     )
 
     class Meta:
@@ -321,7 +321,7 @@ class AssetForm(PrimaryModelForm):
 class SupplierForm(PrimaryModelForm):
     slug = SlugField(slug_source='name')
 
-    fieldsets = (FieldSet('name', 'slug', 'description', 'tags', name='Supplier'),)
+    fieldsets = (FieldSet('name', 'slug', 'description', 'tags', name=_('Supplier')),)
 
     class Meta:
         model = Supplier
@@ -338,7 +338,7 @@ class SupplierForm(PrimaryModelForm):
 class PurchaseForm(PrimaryModelForm):
     fieldsets = (
         FieldSet(
-            'supplier', 'name', 'status', 'date', 'description', 'tags', name='Purchase'
+            'supplier', 'name', 'status', 'date', 'description', 'tags', name=_('Purchase')
         ),
     )
 
@@ -364,8 +364,8 @@ class DeliveryForm(PrimaryModelForm):
         queryset=ContactGroup.objects.all(),
         required=False,
         null_option='None',
-        label='Contact Group',
-        help_text='Filter receiving contacts by group',
+        label=_('Contact Group'),
+        help_text=_('Filter receiving contacts by group'),
         initial_params={
             'contact': '$receiving_contact',
         },
@@ -388,7 +388,7 @@ class DeliveryForm(PrimaryModelForm):
             'receiving_contact',
             'description',
             'tags',
-            name='Delivery',
+            name=_('Delivery'),
         ),
     )
 

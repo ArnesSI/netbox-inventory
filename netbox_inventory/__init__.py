@@ -1,4 +1,5 @@
 from django.apps import apps
+from django.utils.translation import gettext_lazy as _
 
 from netbox.plugins import PluginConfig
 
@@ -7,9 +8,9 @@ from .version import __version__
 
 class NetBoxInventoryConfig(PluginConfig):
     name = 'netbox_inventory'
-    verbose_name = 'NetBox Inventory'
+    verbose_name = _('NetBox Inventory')
     version = __version__
-    description = 'Inventory asset management in NetBox'
+    description = _('Inventory asset management in NetBox')
     author = 'Matej Vadnjal'
     author_email = 'matej.vadnjal@arnes.si'
     base_url = 'inventory'

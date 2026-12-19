@@ -4,6 +4,7 @@ from django.db.models import Model, QuerySet
 from django.http import HttpRequest, HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils.translation import gettext_lazy as _
+from django.utils.translation import ngettext
 from django.views.generic import View
 
 from core.models import ObjectType
@@ -73,12 +74,19 @@ class AuditTrailBulkAddView(GetReturnURLMixin, ObjectPermissionRequiredMixin, Vi
                 count += 1
 
         if count > 0:
+            if count == 1:
+                type_name = model._meta.verbose_name
+            else:
+                type_name = model._meta.verbose_name_plural
             messages.success(
                 request,
-                _('Marked {count} {type} as seen').format(
-                    count=count,
-                    type=model._meta.verbose_name_plural,
-                ),
+                ngettext(
+                    # Translators: {type} is the object type name, singular for one
+                    # object and plural otherwise.
+                    'Marked {count} {type} as seen',
+                    'Marked {count} {type} as seen',
+                    count,
+                ).format(count=count, type=type_name),
             )
 
         return redirect(self.get_return_url(request))

@@ -2,6 +2,7 @@
 
 {% load helpers %}
 {% load form_helpers %}
+{% load i18n %}
 
 {% block content %}
 {{ block.super }}
@@ -11,54 +12,56 @@
             <div class="col col-md-12">
                 <div class="card">
                     <h5 class="card-header">
-                        Import settings
+                        {% trans "Import settings" %}
                     </h5>
                     <div class="card-body">
                         <p>
+                        {% blocktrans trimmed with url="https://github.com/ArnesSI/netbox-inventory#settings" %}
                         CSV import can automatically create objects related to each Asset being imported.
-                        This is controlled via plugin's <a href="https://github.com/ArnesSI/netbox-inventory#settings" target="_blank">settings</a>.
-                        If a related object is missing and is not allowed to be created autmatically, import will fail.
+                        This is controlled via plugin's <a href="{{ url }}" target="_blank">settings</a>.
+                        If a related object is missing and is not allowed to be created automatically, import will fail.
+                        {% endblocktrans %}
                         </p>
                         <p>
-                        Values bellow show your current config values.
+                        {% trans "Values below show your current config values." %}
                         </p>
                     </div>
                     <table class="table">
                         <thead>
                             <tr>
-                                <th>Object name</th>
-                                <th>Created if missing?</th>
-                                <th>Plugin setting name</th>
+                                <th>{% trans "Object name" %}</th>
+                                <th>{% trans "Created if missing?" %}</th>
+                                <th>{% trans "Plugin setting name" %}</th>
                             </tr>
                         </thead>
                         <tbody>
                             <tr>
-                                <td>Manufacturer & Device Type</td>
+                                <td>{% trans "Manufacturer & Device Type" %}</td>
                                 <td>{% checkmark settings.PLUGINS_CONFIG.netbox_inventory.asset_import_create_device_type %}</td>
                                 <td class="font-monospace">asset_import_create_device_type</td>
                             </tr>
                             <tr>
-                                <td>Manufacturer & Module Type</td>
+                                <td>{% trans "Manufacturer & Module Type" %}</td>
                                 <td>{% checkmark settings.PLUGINS_CONFIG.netbox_inventory.asset_import_create_module_type %}</td>
                                 <td class="font-monospace">asset_import_create_module_type</td>
                             </tr>
                             <tr>
-                                <td>Manufacturer & InventoryItem Type</td>
+                                <td>{% trans "Manufacturer & Inventory Item Type" %}</td>
                                 <td>{% checkmark settings.PLUGINS_CONFIG.netbox_inventory.asset_import_create_inventoryitem_type %}</td>
                                 <td class="font-monospace">asset_import_create_inventoryitem_type</td>
                             </tr>
                             <tr>
-                                <td>Manufacturer & Rack Type</td>
+                                <td>{% trans "Manufacturer & Rack Type" %}</td>
                                 <td>{% checkmark settings.PLUGINS_CONFIG.netbox_inventory.asset_import_create_rack_type %}</td>
                                 <td class="font-monospace">asset_import_create_rack_type</td>
                             </tr>
                             <tr>
-                                <td>Supplier & Purchase</td>
+                                <td>{% trans "Supplier & Purchase" %}</td>
                                 <td>{% checkmark settings.PLUGINS_CONFIG.netbox_inventory.asset_import_create_purchase %}</td>
                                 <td class="font-monospace">asset_import_create_purchase</td>
                             </tr>
                             <tr>
-                                <td>Owning tenant & Tenant</td>
+                                <td>{% trans "Owning tenant & Tenant" %}</td>
                                 <td>{% checkmark settings.PLUGINS_CONFIG.netbox_inventory.asset_import_create_tenant %}</td>
                                 <td class="font-monospace">asset_import_create_tenant</td>
                             </tr>

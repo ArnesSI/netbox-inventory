@@ -2,6 +2,7 @@ from datetime import date
 
 from django.db import models
 from django.forms import ValidationError
+from django.utils.translation import gettext_lazy as _
 
 from netbox.models import NestedGroupModel
 from netbox.models.features import ContactsMixin, ImageAttachmentsMixin
@@ -30,6 +31,8 @@ class InventoryItemGroup(NestedGroupModel, NamedModel):
 
     class Meta:
         ordering = ['name']
+        verbose_name = _('inventory item group')
+        verbose_name_plural = _('inventory item groups')
         constraints = (
             models.UniqueConstraint(
                 fields=('parent', 'name'), name='%(app_label)s_%(class)s_parent_name'
@@ -38,7 +41,9 @@ class InventoryItemGroup(NestedGroupModel, NamedModel):
                 fields=('name',),
                 name='%(app_label)s_%(class)s_name',
                 condition=models.Q(parent__isnull=True),
-                violation_error_message='A top-level group with this name already exists.',
+                violation_error_message=_(
+                    'A top-level group with this name already exists.'
+                ),
             ),
         )
 
@@ -65,8 +70,8 @@ class InventoryItemType(NamedModel, ImageAttachmentsMixin):
     part_number = models.CharField(
         max_length=50,
         blank=True,
-        help_text='Discrete part number (optional)',
-        verbose_name='Part Number',
+        help_text=_('Discrete part number (optional)'),
+        verbose_name=_('Part Number'),
     )
     inventoryitem_group = models.ForeignKey(
         to='netbox_inventory.InventoryItemGroup',
@@ -74,7 +79,7 @@ class InventoryItemType(NamedModel, ImageAttachmentsMixin):
         related_name='inventoryitem_types',
         blank=True,
         null=True,
-        verbose_name='Inventory Item Group',
+        verbose_name=_('Inventory Item Group'),
     )
 
     clone_fields = [
@@ -83,6 +88,8 @@ class InventoryItemType(NamedModel, ImageAttachmentsMixin):
 
     class Meta:
         ordering = ['manufacturer', 'model']
+        verbose_name = _('inventory item type')
+        verbose_name_plural = _('inventory item types')
         unique_together = [
             ['manufacturer', 'model'],
             ['manufacturer', 'slug'],
@@ -113,7 +120,7 @@ class Asset(NamedModel, ImageAttachmentsMixin, ContactsMixin):
     # fields that identify asset
     #
     name = models.CharField(
-        help_text='Can be used to quickly identify a particular asset',
+        help_text=_('Can be used to quickly identify a particular asset'),
         max_length=128,
         blank=True,
         null=False,
@@ -121,18 +128,18 @@ class Asset(NamedModel, ImageAttachmentsMixin, ContactsMixin):
         db_collation='natural_sort',
     )
     asset_tag = models.CharField(
-        help_text='Identifier assigned by owner',
+        help_text=_('Identifier assigned by owner'),
         max_length=50,
         blank=True,
         null=True,
         default=None,
-        verbose_name='Asset Tag',
+        verbose_name=_('Asset Tag'),
         db_collation='natural_sort',
     )
     serial = models.CharField(
-        help_text='Identifier assigned by manufacturer',
+        help_text=_('Identifier assigned by manufacturer'),
         max_length=60,
-        verbose_name='Serial Number',
+        verbose_name=_('Serial Number'),
         blank=True,
         null=True,
         default=None,
@@ -145,7 +152,7 @@ class Asset(NamedModel, ImageAttachmentsMixin, ContactsMixin):
     status = models.CharField(
         max_length=30,
         choices=AssetStatusChoices,
-        help_text='Asset lifecycle status',
+        help_text=_('Asset lifecycle status'),
     )
 
     #
@@ -157,8 +164,8 @@ class Asset(NamedModel, ImageAttachmentsMixin, ContactsMixin):
             related_name='assets',
             blank=True,
             null=True,
-            verbose_name='Role',
-            help_text='Functional role of this asset',
+            verbose_name=_('Role'),
+            help_text=_('Functional role of this asset'),
     )
 
     #
@@ -170,7 +177,7 @@ class Asset(NamedModel, ImageAttachmentsMixin, ContactsMixin):
         related_name='assets',
         blank=True,
         null=True,
-        verbose_name='Device Type',
+        verbose_name=_('Device Type'),
     )
     module_type = models.ForeignKey(
         to='dcim.ModuleType',
@@ -178,7 +185,7 @@ class Asset(NamedModel, ImageAttachmentsMixin, ContactsMixin):
         related_name='assets',
         blank=True,
         null=True,
-        verbose_name='Module Type',
+        verbose_name=_('Module Type'),
     )
     inventoryitem_type = models.ForeignKey(
         to='netbox_inventory.InventoryItemType',
@@ -186,7 +193,7 @@ class Asset(NamedModel, ImageAttachmentsMixin, ContactsMixin):
         related_name='+',
         blank=True,
         null=True,
-        verbose_name='Inventory Item Type',
+        verbose_name=_('Inventory Item Type'),
     )
     rack_type = models.ForeignKey(
         to='dcim.RackType',
@@ -194,7 +201,7 @@ class Asset(NamedModel, ImageAttachmentsMixin, ContactsMixin):
         related_name='assets',
         blank=True,
         null=True,
-        verbose_name='Rack Type',
+        verbose_name=_('Rack Type'),
     )
 
     #
@@ -220,7 +227,7 @@ class Asset(NamedModel, ImageAttachmentsMixin, ContactsMixin):
         related_name='assigned_asset',
         blank=True,
         null=True,
-        verbose_name='Inventory Item',
+        verbose_name=_('Inventory Item'),
     )
     rack = models.OneToOneField(
         to='dcim.Rack',
@@ -230,7 +237,7 @@ class Asset(NamedModel, ImageAttachmentsMixin, ContactsMixin):
         null=True,
     )
     tenant = models.ForeignKey(
-        help_text='Tenant using this asset',
+        help_text=_('Tenant using this asset'),
         to='tenancy.Tenant',
         on_delete=models.PROTECT,
         related_name='+',
@@ -239,20 +246,20 @@ class Asset(NamedModel, ImageAttachmentsMixin, ContactsMixin):
     )
 
     storage_location = models.ForeignKey(
-        help_text='Where is this asset stored when not in use',
+        help_text=_('Where is this asset stored when not in use'),
         to='dcim.Location',
         on_delete=models.PROTECT,
         related_name='assets',
         blank=True,
         null=True,
-        verbose_name='Storage Location',
+        verbose_name=_('Storage Location'),
     )
 
     #
     # purchase info
     #
     owning_tenant = models.ForeignKey(
-        help_text='Who owns this asset',
+        help_text=_('Who owns this asset'),
         to='tenancy.Tenant',
         on_delete=models.PROTECT,
         related_name='+',
@@ -260,7 +267,7 @@ class Asset(NamedModel, ImageAttachmentsMixin, ContactsMixin):
         null=True,
     )
     delivery = models.ForeignKey(
-        help_text='Delivery this asset was part of',
+        help_text=_('Delivery this asset was part of'),
         to='netbox_inventory.Delivery',
         on_delete=models.PROTECT,
         related_name='assets',
@@ -268,7 +275,7 @@ class Asset(NamedModel, ImageAttachmentsMixin, ContactsMixin):
         null=True,
     )
     purchase = models.ForeignKey(
-        help_text='Purchase through which this asset was purchased',
+        help_text=_('Purchase through which this asset was purchased'),
         to='netbox_inventory.Purchase',
         on_delete=models.PROTECT,
         related_name='assets',
@@ -276,16 +283,16 @@ class Asset(NamedModel, ImageAttachmentsMixin, ContactsMixin):
         null=True,
     )
     warranty_start = models.DateField(
-        help_text='First date warranty for this asset is valid',
+        help_text=_('First date warranty for this asset is valid'),
         blank=True,
         null=True,
-        verbose_name='Warranty Start',
+        verbose_name=_('Warranty Start'),
     )
     warranty_end = models.DateField(
-        help_text='Last date warranty for this asset is valid',
+        help_text=_('Last date warranty for this asset is valid'),
         blank=True,
         null=True,
-        verbose_name='Warranty End',
+        verbose_name=_('Warranty End'),
     )
 
     clone_fields = [
@@ -462,7 +469,10 @@ class Asset(NamedModel, ImageAttachmentsMixin, ContactsMixin):
             > 1
         ):
             raise ValidationError(
-                'Only one of device type, module type inventory item type and rack type can be set for the same asset.'
+                _(
+                    'Only one of device type, module type, inventory item type and rack type '
+                    'can be set for the same asset.'
+                )
             )
         if (
             not self.device_type
@@ -471,7 +481,9 @@ class Asset(NamedModel, ImageAttachmentsMixin, ContactsMixin):
             and not self.rack_type
         ):
             raise ValidationError(
-                'One of device type, module type, inventory item type or rack type must be set.'
+                _(
+                    'One of device type, module type, inventory item type or rack type must be set.'
+                )
             )
 
     def validate_hardware(self):
@@ -491,7 +503,9 @@ class Asset(NamedModel, ImageAttachmentsMixin, ContactsMixin):
                 if hw and _type != getattr(hw, kind + '_type'):
                     raise ValidationError(
                         {
-                            kind: f'{kind} type of {kind} does not match {kind} type of asset'
+                            kind: _(
+                                'Hardware type of the selected hardware does not match the asset\'s hardware type.'
+                            )
                         }
                     )
         # ensure only one hardware is set and that it is correct kind
@@ -499,7 +513,12 @@ class Asset(NamedModel, ImageAttachmentsMixin, ContactsMixin):
         for hw_other in hw_others:
             if getattr(self, hw_other):
                 raise ValidationError(
-                    f'Cannot set {hw_other} for asset that is a {kind}'
+                    _(
+                        'Cannot set {hardware_kind} for asset that is a {asset_kind}'
+                    ).format(
+                        hardware_kind=dict(HardwareKindChoices)[hw_other],
+                        asset_kind=self.get_kind_display()
+                    )
                 )
 
     def validate_unique_serial(self):
@@ -513,7 +532,11 @@ class Asset(NamedModel, ImageAttachmentsMixin, ContactsMixin):
         )
         if other:
             raise ValidationError(
-                {'serial': f'Asset with this serial number already exists: {other}'}
+                {
+                    'serial': _(
+                        'Asset with this serial number already exists: {asset}'
+                    ).format(asset=other)
+                }
             )
 
     def validate_unique_asset_tag(self):
@@ -529,7 +552,11 @@ class Asset(NamedModel, ImageAttachmentsMixin, ContactsMixin):
         )
         if other:
             raise ValidationError(
-                {'asset_tag': f'Asset with this asset tag already exists: {other}'}
+                {
+                    'asset_tag': _(
+                        'Asset with this asset tag already exists: {asset}'
+                    ).format(asset=other)
+                }
             )
 
     def update_status(self):
@@ -582,7 +609,9 @@ class Asset(NamedModel, ImageAttachmentsMixin, ContactsMixin):
     def clean_delivery(self):
         if self.delivery and self.delivery.purchase != self.purchase:
             raise ValidationError(
-                f'Assigned delivery must belong to selected purchase ({self.purchase}).'
+                _(
+                    'Assigned delivery must belong to selected purchase ({purchase}).'
+                ).format(purchase=self.purchase)
             )
 
     def clean_warranty_dates(self):
@@ -592,7 +621,11 @@ class Asset(NamedModel, ImageAttachmentsMixin, ContactsMixin):
             and self.warranty_end <= self.warranty_start
         ):
             raise ValidationError(
-                {'warranty_end': 'Warranty end date must be after warranty start date.'}
+                {
+                    'warranty_end': _(
+                        'Warranty end date must be after warranty start date.'
+                    )
+                }
             )
 
     def get_status_color(self):
@@ -612,6 +645,8 @@ class Asset(NamedModel, ImageAttachmentsMixin, ContactsMixin):
             'rack_type',
             'serial',
         )
+        verbose_name = _('asset')
+        verbose_name_plural = _('assets')
         constraints = (
             models.UniqueConstraint(
                 fields=('device_type', 'serial'),
@@ -637,6 +672,8 @@ class Asset(NamedModel, ImageAttachmentsMixin, ContactsMixin):
                 'asset_tag',
                 condition=models.Q(owning_tenant__isnull=True),
                 name='unique_asset_tag',
-                violation_error_message='Asset with this Asset Tag and no Owning Tenant already exists.',
+                violation_error_message=_(
+                    'Asset with this Asset Tag and no Owning Tenant already exists.'
+                ),
             ),
         )

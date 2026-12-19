@@ -1,4 +1,5 @@
 from django.db import models
+from django.utils.translation import gettext_lazy as _
 
 from netbox.models.features import ContactsMixin
 
@@ -20,6 +21,10 @@ class Supplier(NamedModel, ContactsMixin):
 
     clone_fields = ['description', 'comments']
 
+    class Meta(NamedModel.Meta):
+        verbose_name = _('supplier')
+        verbose_name_plural = _('suppliers')
+
 
 class Purchase(NamedModel):
     """
@@ -28,7 +33,7 @@ class Purchase(NamedModel):
 
     name = models.CharField(max_length=100, db_collation='natural_sort')
     supplier = models.ForeignKey(
-        help_text='Legal entity this purchase was made at',
+        help_text=_('Legal entity this purchase was made at'),
         to='netbox_inventory.Supplier',
         on_delete=models.PROTECT,
         related_name='purchases',
@@ -38,10 +43,10 @@ class Purchase(NamedModel):
     status = models.CharField(
         max_length=30,
         choices=PurchaseStatusChoices,
-        help_text='Status of purchase',
+        help_text=_('Status of purchase'),
     )
     date = models.DateField(
-        help_text='Date when this purchase was made',
+        help_text=_('Date when this purchase was made'),
         blank=True,
         null=True,
     )
@@ -51,6 +56,8 @@ class Purchase(NamedModel):
     class Meta:
         ordering = ['supplier', 'name']
         unique_together = (('supplier', 'name'),)
+        verbose_name = _('purchase')
+        verbose_name_plural = _('purchases')
 
     def get_status_color(self):
         return PurchaseStatusChoices.colors.get(self.status)
@@ -67,7 +74,7 @@ class Delivery(NamedModel):
 
     name = models.CharField(max_length=100, db_collation='natural_sort')
     purchase = models.ForeignKey(
-        help_text='Purchase that this delivery is part of',
+        help_text=_('Purchase that this delivery is part of'),
         to='netbox_inventory.Purchase',
         on_delete=models.PROTECT,
         related_name='orders',
@@ -75,12 +82,12 @@ class Delivery(NamedModel):
         null=False,
     )
     date = models.DateField(
-        help_text='Date when this delivery was made',
+        help_text=_('Date when this delivery was made'),
         blank=True,
         null=True,
     )
     receiving_contact = models.ForeignKey(
-        help_text='Contact that accepted this delivery',
+        help_text=_('Contact that accepted this delivery'),
         to='tenancy.Contact',
         on_delete=models.PROTECT,
         related_name='deliveries',
@@ -93,8 +100,8 @@ class Delivery(NamedModel):
     class Meta:
         ordering = ['purchase', 'name']
         unique_together = (('purchase', 'name'),)
-        verbose_name = 'delivery'
-        verbose_name_plural = 'deliveries'
+        verbose_name = _('delivery')
+        verbose_name_plural = _('deliveries')
 
     def __str__(self):
         return f'{self.purchase} {self.name}'

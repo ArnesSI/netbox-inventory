@@ -12,7 +12,7 @@
     {% render_errors form %}
     <div class="field-group mb-5">
         <div class="row">
-          <h2 class="col-9 offset-3">General</h2>
+          <h2 class="col-9 offset-3">{% trans "General" %}</h2>
         </div>
         {% render_field form.name %}
         {% render_field form.asset_tag %}
@@ -24,7 +24,7 @@
 
     <div class="field-group mb-5">
         <div class="row">
-          <h2 class="col-9 offset-3">Hardware</h2>
+          <h2 class="col-9 offset-3">{% trans "Hardware" %}</h2>
         </div>
         {% render_field form.serial %}
         {% render_field form.manufacturer %}
@@ -32,16 +32,16 @@
           <div class="col-9 offset-3">
           <ul class="nav nav-pills mb-1" role="tablist">
             <li role="presentation" class="nav-item">
-                <a class="nav-link{% if form.initial.device_type or form.no_hardware_type %} active{% endif %}" href="#device_type" role="tab" data-bs-toggle="tab">Device</a>
+                <a class="nav-link{% if form.initial.device_type or form.no_hardware_type %} active{% endif %}" href="#device_type" role="tab" data-bs-toggle="tab">{% trans "Device" %}</a>
               </li>
             <li role="presentation" class="nav-item">
-                <a class="nav-link{% if form.initial.module_type %} active{% endif %}" href="#module_type" role="tab" data-bs-toggle="tab">Module</a>
+                <a class="nav-link{% if form.initial.module_type %} active{% endif %}" href="#module_type" role="tab" data-bs-toggle="tab">{% trans "Module" %}</a>
               </li>
             <li role="presentation" class="nav-item">
-                <a class="nav-link{% if form.initial.inventoryitem_type %} active{% endif %}" href="#inventoryitem_type" role="tab" data-bs-toggle="tab">Inventory Item</a>
+                <a class="nav-link{% if form.initial.inventoryitem_type %} active{% endif %}" href="#inventoryitem_type" role="tab" data-bs-toggle="tab">{% trans "Inventory Item" %}</a>
               </li>
             <li role="presentation" class="nav-item">
-                <a class="nav-link{% if form.initial.rack_type %} active{% endif %}" href="#rack_type" role="tab" data-bs-toggle="tab">Rack</a>
+                <a class="nav-link{% if form.initial.rack_type %} active{% endif %}" href="#rack_type" role="tab" data-bs-toggle="tab">{% trans "Rack" %}</a>
               </li>
           </ul>
           </div>
@@ -64,7 +64,7 @@
 
     <div class="field-group mb-5">
         <div class="row">
-          <h2 class="col-9 offset-3">Purchase</h2>
+          <h2 class="col-9 offset-3">{% trans "Purchase" %}</h2>
         </div>
         {% render_field form.owning_tenant %}
         {% render_field form.purchase %}
@@ -75,14 +75,14 @@
 
     <div class="field-group mb-5">
         <div class="row">
-          <h2 class="col-9 offset-3">Assigned to</h2>
+          <h2 class="col-9 offset-3">{% trans "Assigned to" %}</h2>
         </div>
         {% render_field form.tenant %}
     </div>
 
     <div class="field-group mb-5">
         <div class="row">
-          <h2 class="col-9 offset-3">Location</h2>
+          <h2 class="col-9 offset-3">{% trans "Location" %}</h2>
         </div>
         {% render_field form.storage_site %}
         {% render_field form.storage_location %}

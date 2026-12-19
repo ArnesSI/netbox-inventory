@@ -1,3 +1,5 @@
+from django.utils.translation import gettext_lazy as _
+
 from netbox.ui import actions, layout
 from netbox.ui.panels import (
     CommentsPanel,
@@ -33,7 +35,7 @@ class AssetRoleView(GetRelatedModelsMixin, generic.ObjectView):
         bottom_panels=[
             ObjectsTablePanel(
                 model='netbox_inventory.AssetRole',
-                title='Child Asset Roles',
+                title=_('Child Asset Roles'),
                 filters={'parent_id': lambda ctx: ctx['object'].pk},
                 actions=[
                     actions.AddObject('netbox_inventory.AssetRole', url_params={'parent': lambda ctx: ctx['object'].pk}),

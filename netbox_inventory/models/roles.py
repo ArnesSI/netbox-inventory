@@ -1,4 +1,5 @@
 from django.db import models
+from django.utils.translation import gettext_lazy as _
 
 from netbox.models import NestedGroupModel
 from utilities.fields import ColorField
@@ -27,6 +28,8 @@ class AssetRole(NestedGroupModel):
 
     class Meta:
         ordering = ('name',)
+        verbose_name = _('asset role')
+        verbose_name_plural = _('asset roles')
         constraints = (
             models.UniqueConstraint(
                 fields=('parent', 'name'),
@@ -36,7 +39,9 @@ class AssetRole(NestedGroupModel):
                 fields=('name',),
                 name='%(app_label)s_%(class)s_name',
                 condition=models.Q(parent__isnull=True),
-                violation_error_message='A top-level role with this name already exists.',
+                violation_error_message=_(
+                    'A top-level role with this name already exists.'
+                ),
             ),
         )
 

@@ -1,3 +1,4 @@
+{% load i18n %}
 {# renders tab navbar for asset form #}
 
 <ul class="nav nav-tabs px-3">
@@ -6,7 +7,7 @@
           class="nav-link {% if active_tab == 'add' %}active{% endif %}"
           href="{% url 'plugins:netbox_inventory:asset_add' %}{% querystring %}"
       >
-          {% if object.pk %}Edit{% else %}Create{% endif %}
+          {% if object.pk %}{% trans "Edit" %}{% else %}{% trans "Create" %}{% endif %}
       </a>
   </li>
   {% if not object.pk %}
@@ -15,7 +16,7 @@
           class="nav-link {% if active_tab == 'bulk_add' %}active{% endif %}"
           href="{% url 'plugins:netbox_inventory:asset_bulk_add' %}{% querystring %}"
       >
-          Bulk Create
+          {% trans "Bulk Create" %}
       </a>
   </li>
   {% endif %}

@@ -1,10 +1,11 @@
 {% extends template_extends|default:'generic/object_edit.html' %}
+{% load i18n %}
 
-{% block title %}Add a new {{ asset.get_kind_display }} and associate with asset {{ asset }}{% endblock %}
+{% block title %}{% blocktrans with kind=asset.get_kind_display %}Add a new {{ kind }} and associate with asset {{ asset }}{% endblocktrans %}{% endblock %}
 
 {% block buttons %}
-<a class="btn btn-outline-danger" href="{{ return_url }}">Cancel</a>
+<a class="btn btn-outline-danger" href="{{ return_url }}">{% trans "Cancel" %}</a>
 <button type="submit" name="_create" class="btn btn-primary">
-Create
+{% trans "Create" %}
 </button>
 {% endblock buttons %}

@@ -43,7 +43,7 @@ class InventoryItemGroupImportForm(PrimaryModelImportForm):
         queryset=InventoryItemGroup.objects.all(),
         required=False,
         to_field_name='name',
-        help_text='Name of parent group',
+        help_text=_('Name of parent group'),
     )
 
     class Meta:
@@ -55,13 +55,13 @@ class InventoryItemTypeImportForm(PrimaryModelImportForm):
     manufacturer = CSVModelChoiceField(
         queryset=Manufacturer.objects.all(),
         to_field_name='name',
-        help_text='Manufacturer. It must exist before import.',
+        help_text=_('Manufacturer. It must exist before import.'),
         required=True,
     )
     inventoryitem_group = CSVModelChoiceField(
         queryset=InventoryItemGroup.objects.all(),
         to_field_name='name',
-        help_text='Group of inventory item types. It must exist before import.',
+        help_text=_('Group of inventory item types. It must exist before import.'),
         required=False,
     )
 
@@ -84,93 +84,101 @@ class AssetImportForm(PrimaryModelImportForm):
     hardware_kind = CSVChoiceField(
         choices=HardwareKindChoices,
         required=True,
-        help_text='What kind of hardware is this.',
+        help_text=_('What kind of hardware is this.'),
     )
     manufacturer = CSVModelChoiceField(
         queryset=Manufacturer.objects.all(),
         to_field_name='name',
         required=True,
-        help_text='Hardware manufacturer.',
+        help_text=_('Hardware manufacturer.'),
     )
     model_name = forms.CharField(
         required=True,
-        help_text='Model of this device/module/inventory item/rack type. See "Import settings" for more info.',
+        help_text=_(
+            'Model of this device/module/inventory item/rack type. See "Import settings" for more info.'
+        ),
     )
     part_number = forms.CharField(
         required=False,
-        help_text='Discrete part number for model. Only used if creating new model.',
+        help_text=_('Discrete part number for model. Only used if creating new model.'),
     )
     model_description = forms.CharField(
         required=False,
-        help_text='Description for model. Only used if creating new model.',
+        help_text=_('Description for model. Only used if creating new model.'),
     )
     model_comments = forms.CharField(
         required=False,
-        help_text='Comments for model. Only used if creating new model.',
+        help_text=_('Comments for model. Only used if creating new model.'),
     )
     status = CSVChoiceField(
         choices=AssetStatusChoices,
-        help_text='Asset lifecycle status.',
+        help_text=_('Asset lifecycle status.'),
     )
     role = CSVModelChoiceField(
         queryset=AssetRole.objects.all(),
         to_field_name='name',
         required=False,
-        help_text='Role assigned to this asset. It must exist before import.',
+        help_text=_('Role assigned to this asset. It must exist before import.'),
     )
     storage_site = CSVModelChoiceField(
         queryset=Site.objects.all(),
         to_field_name='name',
-        help_text='Site that contains storage_location asset will be stored in.',
+        help_text=_('Site that contains storage_location asset will be stored in.'),
         required=False,
     )
     storage_location = CSVModelChoiceField(
         queryset=Location.objects.all(),
         to_field_name='name',
-        help_text='Location where is this asset stored when not in use. It must exist before import.',
+        help_text=_('Location where is this asset stored when not in use. It must exist before import.'),
         required=False,
     )
     owning_tenant = CSVModelChoiceField(
         queryset=Tenant.objects.all(),
         to_field_name='name',
-        help_text='Tenant that owns this asset. It must exist before import.',
+        help_text=_('Tenant that owns this asset. It must exist before import.'),
         required=False,
     )
     delivery = forms.CharField(
-        help_text='Delivery that delivered this asset. See "Import settings" for more info.',
+        help_text=_(
+            'Delivery that delivered this asset. See "Import settings" for more info.'
+        ),
         required=False,
     )
     delivery_date = forms.DateField(
-        help_text='Date when this delivery was made.',
+        help_text=_('Date when this delivery was made.'),
         required=False,
     )
     receiving_contact = CSVModelChoiceField(
         queryset=Contact.objects.all(),
         to_field_name='name',
-        help_text='Contact that accepted this delivery. It must exist before import.',
+        help_text=_('Contact that accepted this delivery. It must exist before import.'),
         required=False,
     )
     purchase = forms.CharField(
-        help_text='Purchase through which this asset was purchased. See "Import settings" for more info.',
+        help_text=_(
+            'Purchase through which this asset was purchased. See "Import settings" for more info.'
+        ),
         required=False,
     )
     purchase_date = forms.DateField(
-        help_text='Date when this purchase was made.',
+        help_text=_('Date when this purchase was made.'),
         required=False,
     )
     purchase_status = CSVChoiceField(
-        choices=PurchaseStatusChoices, help_text='Status of purchase', required=False
+        choices=PurchaseStatusChoices, help_text=_('Status of purchase'), required=False
     )
     supplier = CSVModelChoiceField(
         queryset=Supplier.objects.all(),
         to_field_name='name',
-        help_text='Legal entity this purchase was made from. Required if a new purchase is given.',
+        help_text=_('Legal entity this purchase was made from. Required if a new purchase is given.'),
         required=False,
     )
     tenant = CSVModelChoiceField(
         queryset=Tenant.objects.all(),
         to_field_name='name',
-        help_text='Tenant using this asset. See "Import settings" for more info.',
+        help_text=_(
+            'Tenant using this asset. See "Import settings" for more info.'
+        ),
         required=False,
     )
 
@@ -228,7 +236,13 @@ class AssetImportForm(PrimaryModelImportForm):
             )
         except ObjectDoesNotExist:
             raise forms.ValidationError(
-                f'Hardware type not found: "{hardware_kind}", "{manufacturer}", "{model}"'
+                _(
+                    'Hardware type not found: "{hardware_kind}", "{manufacturer}", "{model}"'
+                ).format(
+                    hardware_kind=hardware_kind,
+                    manufacturer=manufacturer,
+                    model=model,
+                )
             )
         setattr(self.instance, f'{hardware_kind}_type', hardware_type)
         return hardware_type
@@ -242,7 +256,9 @@ class AssetImportForm(PrimaryModelImportForm):
             purchase = Purchase.objects.get(supplier=supplier, name=purchase_name)
         except ObjectDoesNotExist:
             raise forms.ValidationError(
-                f'Unable to find purchase {supplier} {purchase_name}'
+                _('Unable to find purchase {supplier} {purchase}').format(
+                    supplier=supplier, purchase=purchase_name
+                )
             )
         return purchase
 
@@ -255,7 +271,9 @@ class AssetImportForm(PrimaryModelImportForm):
             delivery = Delivery.objects.get(purchase=purchase, name=delivery_name)
         except ObjectDoesNotExist:
             raise forms.ValidationError(
-                f'Unable to find delivery {purchase} {delivery_name}'
+                _('Unable to find delivery {purchase} {delivery}').format(
+                    purchase=purchase, delivery=delivery_name
+                )
             )
         return delivery
 
@@ -446,7 +464,7 @@ class AssetRoleImportForm(PrimaryModelImportForm):
         queryset=AssetRole.objects.all(),
         required=False,
         to_field_name='name',
-        help_text='Name of parent role',
+        help_text=_('Name of parent role'),
     )
 
     class Meta:
@@ -468,12 +486,12 @@ class PurchaseImportForm(PrimaryModelImportForm):
     supplier = CSVModelChoiceField(
         queryset=Supplier.objects.all(),
         to_field_name='name',
-        help_text='Legal entity this purchase was made at. It must exist when importing.',
+        help_text=_('Legal entity this purchase was made at. It must exist when importing.'),
         required=True,
     )
     status = CSVChoiceField(
         choices=PurchaseStatusChoices,
-        help_text='Status of purchase',
+        help_text=_('Status of purchase'),
     )
 
     class Meta:
@@ -494,13 +512,13 @@ class DeliveryImportForm(PrimaryModelImportForm):
     purchase = CSVModelChoiceField(
         queryset=Purchase.objects.all(),
         to_field_name='id',
-        help_text='Purchase that this delivery is part of. It must exist when importing.',
+        help_text=_('Purchase that this delivery is part of. It must exist when importing.'),
         required=True,
     )
     receiving_contact = CSVModelChoiceField(
         queryset=Contact.objects.all(),
         to_field_name='id',
-        help_text='Contact that accepted this delivery. It must exist when importing.',
+        help_text=_('Contact that accepted this delivery. It must exist when importing.'),
         required=False,
     )
 

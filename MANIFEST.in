@@ -1,2 +1,3 @@
 recursive-include netbox_inventory/templates *.html
+recursive-include netbox_inventory/locale *.po *.mo
 include netbox_inventory/tests/query_counts.json

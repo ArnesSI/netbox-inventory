@@ -31,7 +31,7 @@ class AssetReassignMixin(forms.Form):
     storage_site = DynamicModelChoiceField(
         queryset=Site.objects.all(),
         required=False,
-        help_text='Limit New Asset choices only to assets stored at this site',
+        help_text=_('Limit New Asset choices only to assets stored at this site'),
     )
     storage_location = DynamicModelChoiceField(
         queryset=Location.objects.all(),
@@ -39,13 +39,13 @@ class AssetReassignMixin(forms.Form):
         query_params={
             'site_id': '$storage_site',
         },
-        help_text='Limit New Asset choices only to assets stored at this location',
+        help_text=_('Limit New Asset choices only to assets stored at this location'),
     )
     asset_status = forms.ChoiceField(
         choices=AssetStatusChoices,
         initial=get_status_for('stored'),
-        label='Status',
-        help_text='Status to set to existing asset that is being unassigned',
+        label=_('Status'),
+        help_text=_('Status to set to existing asset that is being unassigned'),
     )
 
     fieldsets = (
@@ -98,7 +98,7 @@ class AssetReassignMixin(forms.Form):
         self.new_asset = self.cleaned_data['assigned_asset']
         if self.old_asset == self.new_asset:
             raise ValidationError(
-                'Cannot reasign the same asset as is already assigned'
+                _('Cannot reassign the same asset as is already assigned')
             )
         # set device/module for asset and clean/validate
         if self.old_asset:
@@ -152,8 +152,8 @@ class AssetDeviceReassignForm(AssetReassignMixin, NetBoxModelForm):
             'storage_site_id': '$storage_site',
             'storage_location_id': '$storage_location',
         },
-        label='New Asset',
-        help_text='New asset to assign to device',
+        label=_('New Asset'),
+        help_text=_('New asset to assign to device'),
     )
 
     class Meta:
@@ -172,8 +172,8 @@ class AssetModuleReassignForm(AssetReassignMixin, NetBoxModelForm):
             'storage_site_id': '$storage_site',
             'storage_location_id': '$storage_location',
         },
-        label='New Asset',
-        help_text='New asset to assign to module',
+        label=_('New Asset'),
+        help_text=_('New asset to assign to module'),
     )
 
     class Meta:
@@ -185,13 +185,15 @@ class AssetInventoryItemReassignForm(AssetReassignMixin, NetBoxModelForm):
     manufacturer = DynamicModelChoiceField(
         queryset=Manufacturer.objects.all(),
         required=False,
-        help_text='Limit New Asset choices only to assets by this manufacturer',
+        help_text=_('Limit New Asset choices only to assets by this manufacturer'),
     )
     inventoryitem_group = DynamicModelChoiceField(
         queryset=InventoryItemGroup.objects.all(),
         required=False,
-        label='Inventory Item Group',
-        help_text='Limit New Asset choices only to assets belonging to this inventory item group',
+        label=_('Inventory Item Group'),
+        help_text=_(
+            'Limit New Asset choices only to assets belonging to this inventory item group'
+        ),
     )
     inventoryitem_type = DynamicModelChoiceField(
         queryset=InventoryItemType.objects.all(),
@@ -200,8 +202,10 @@ class AssetInventoryItemReassignForm(AssetReassignMixin, NetBoxModelForm):
             'manufacturer_id': '$manufacturer',
             'inventoryitem_group_id': '$inventoryitem_group',
         },
-        label='Inventory Item Type',
-        help_text='Limit New Asset choices only to assets of this inventory item type',
+        label=_('Inventory Item Type'),
+        help_text=_(
+            'Limit New Asset choices only to assets of this inventory item type'
+        ),
     )
     assigned_asset = DynamicModelChoiceField(
         queryset=Asset.objects.filter(
@@ -218,8 +222,10 @@ class AssetInventoryItemReassignForm(AssetReassignMixin, NetBoxModelForm):
             'inventoryitem_type_id': '$inventoryitem_type',
             'inventoryitem_group_id': '$inventoryitem_group',
         },
-        label='New Asset',
-        help_text='New asset to assign to inventory item. Set to blank to remove assignment.',
+        label=_('New Asset'),
+        help_text=_(
+            'New asset to assign to inventory item. Set to blank to remove assignment.'
+        ),
     )
 
     fieldsets = (
@@ -255,8 +261,8 @@ class AssetRackReassignForm(AssetReassignMixin, NetBoxModelForm):
             'storage_site_id': '$storage_site',
             'storage_location_id': '$storage_location',
         },
-        label='New Asset',
-        help_text='New asset to assign to rack',
+        label=_('New Asset'),
+        help_text=_('New asset to assign to rack'),
     )
 
     class Meta:
