@@ -159,9 +159,11 @@ class AssetFilterSet(PrimaryModelFilterSet, ContactModelFilterSet):
         lookup_expr='in',
         label=_('Asset role (ID)'),
     )
-    role = filters.MultiValueCharFilter(
-        field_name='role__slug',
-        lookup_expr='iexact',
+    role = filters.TreeNodeMultipleChoiceFilter(
+        field_name='role',
+        queryset=AssetRole.objects.all(),
+        lookup_expr='in',
+        to_field_name='slug',
         label=_('Asset role (slug)'),
     )
     kind = filters.MultiValueCharFilter(
