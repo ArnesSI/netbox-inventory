@@ -507,16 +507,104 @@ Inventory Item Type - List View
 
 ## Development
 
-Mostly refer to netbox's own development docs. Especially the [Getting started](https://netboxlabs.com/docs/netbox/development/getting-started/) chapter.
+The plugin is developed against a NetBox development checkout. Set one up with NetBox's
+[Getting Started](https://netboxlabs.com/docs/netbox/development/getting-started/) guide.
+The [plugin development documentation](https://netboxlabs.com/docs/netbox/plugins/development/)
+describes the plugin API.
+
+### Setting up
+
+Clone this repository next to your NetBox checkout. Install it in editable mode into
+NetBox's virtual environment, so your changes are picked up without reinstalling:
+
+```bash
+git clone https://github.com/ArnesSI/netbox-inventory.git
+source ~/.venv/netbox/bin/activate     # NetBox's virtual environment
+pip install -e ./netbox-inventory
+```
+
+Enable the plugin in NetBox's `netbox/netbox/configuration.py`. Also set
+`DEVELOPER = True`, which NetBox requires for creating migrations:
+
+```python
+DEVELOPER = True
+
+PLUGINS = [
+    'netbox_inventory',
+]
+```
+
+Then apply migrations and start the development server from the `netbox/` directory of
+the NetBox checkout (the one with `manage.py`):
+
+```bash
+python manage.py migrate
+python manage.py runserver
+```
+
+### Database migrations
+
+After changing models, generate a migration from the same directory:
+
+```bash
+python manage.py makemigrations netbox_inventory
+```
+
+CI runs `makemigrations --check` and fails if a migration is missing.
 
 ### Running tests
 
-Edit `netbox/configuration_testing.py` and add `netbox_inventory` to `PLUGINS`. Then run
+Add `netbox_inventory` to `PLUGINS` in NetBox's packaged test configuration,
+`netbox/netbox/configuration_testing.py`. Then, from the `netbox/` directory of the
+NetBox checkout:
 
-```
-cd netbox/ # top level directory of netbox git repo
-source venv/bin/activate
+```bash
 export NETBOX_CONFIGURATION=netbox.configuration_testing
-python netbox/manage.py test netbox_inventory --keepdb
+python manage.py test netbox_inventory.tests --parallel 4
 ```
 
+* To run only some tests, give their Python path, e.g.
+  `python manage.py test netbox_inventory.tests.asset.test_views`.
+* `--keepdb` reuses the test database between runs. Leave it out after changing models
+  or upgrading NetBox, because the kept database is then out of date.
+* CI ([test.yml](.github/workflows/test.yml)) instead uses this repository's
+  [testing/configuration_testing.py](testing/configuration_testing.py) as NetBox's
+  configuration and runs against the NetBox version in its matrix.
+
+#### SQL query count baselines
+
+List view and API tests compare the number of SQL queries with the baseline in
+`netbox_inventory/tests/query_counts.json`. If you change a list queryset, table or
+serializer on purpose, regenerate the baseline with a serial run (no `--parallel`) and
+review the diff:
+
+```bash
+UPDATE_QUERY_COUNTS=1 python manage.py test netbox_inventory.tests
+```
+
+With an editable install, the file is written to your clone of this repository.
+
+### Linting
+
+CI checks the code with [Ruff](https://docs.astral.sh/ruff/), using the settings in
+`pyproject.toml` and the Ruff version pinned in [lint.yml](.github/workflows/lint.yml).
+Run the same check locally from the root of this repository:
+
+```bash
+ruff check netbox_inventory
+```
+
+### Translations
+
+User-facing strings are marked for translation: `gettext_lazy()` in Python and
+`{% trans %}` / `{% blocktrans %}` in templates. After adding or changing such strings,
+regenerate the English source catalog and compile it. Run this from the
+`netbox_inventory/` package directory with NetBox's virtual environment active (GNU
+gettext must be installed):
+
+```bash
+python -m django makemessages -l en --ignore=tests --ignore=__pycache__ --no-obsolete
+python -m django compilemessages -l en
+```
+
+Commit both `locale/en/LC_MESSAGES/django.po` and `django.mo`.
