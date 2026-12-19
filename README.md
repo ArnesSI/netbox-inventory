@@ -8,9 +8,9 @@ Keep track of your hardware, whether it is installed or in storage. You can
 define assets that represent hardware that can be used as a device, module, inventory item or rack in NetBox.
 
 Each asset can have a storage location defined, when not in use. You can assign
-an asset to a device, module or inventory item. The plugin can keep serial number
-and asset tag between asset and device, module, inventory item or rack in sync if
-enabled in settings.
+an asset to a device, module, inventory item or rack. The plugin can keep serial
+number and asset tag between asset and device, module, inventory item or rack in
+sync if enabled in settings.
 
 On Site and Location detail views there is a new tab Assets that can show assets
 that are stored or installed at that location or both. Rack details view also has
@@ -53,11 +53,11 @@ Two statuses can have a special meaning. One to indicate asset is in storage and
 to indicate asset is in use.
 
 netbox_inventory can automatically set status to the value specified in
-`used_status_name` configuration item when an asset is assigned to a device, module
-or inventory item.
+`used_status_name` configuration item when an asset is assigned to a device, module,
+inventory item or rack.
 
-When you remove an asset from device, module or inventory item the plugin will set
-asset status to `stored_status_name` configuration item.
+When you remove an asset from device, module, inventory item or rack the plugin will
+set asset status to `stored_status_name` configuration item.
 
 To disable automatically changing status, set these two config parameters to `None`.
 
@@ -166,7 +166,7 @@ to assets, it can be used to audit any object managed in NetBox.
 * **Audit Flow Pages** allow the definition of user views that list specific NetBox
   objects. These can be filtered by object type and field values.
 * **Audit Flows** group multiple Audit Flow Pages into a single flow. A flow can be
-  initiated from a location type object (e.g. a `Location` or `Site`) using the
+  initiated from a location type object (`Site`, `Location` or `Rack`) using the
   **[Audit]** button on its detail page. The audit flow will then display all audit flow
   pages and their defined NetBox objects, restricted to the location for which the flow
   is running.
@@ -206,7 +206,7 @@ will be processed using the object's filterset:
 1. If only one result remains after filtering the current page, this object is
    automatically marked as seen.
 2. If there is only one result after filtering all objects of the processed object type,
-   the user will be redirected to it's edit form. It is assumed that the location of the
+   the user will be redirected to its edit form. It is assumed that the location of the
    object is not correctly documented (e.g. the object has been moved). After submitting
    the changes, the user is returned to the audit flow page and can now mark it as seen.
 3. If no matching object is found, a warning is displayed. The user must manually create
@@ -268,19 +268,13 @@ support older netbox version as per table below:
 
 | NetBox Version | Plugin Version |
 |----------------|----------------|
-|       3.7      |      1.6.x     |
-|       4.0      |      2.0.x     |
-|       4.1      |  2.1.x,2.2.x   |
-|       4.2      |      2.3.x     |
-|       4.3      |      2.4.0     |
-|       4.4      |    >=2.4.1     |
 |       4.5      |      2.5.x     |
 |       4.6      |      2.6.x     |
 |       4.7      |      2.7.x     |
 
 ## Installing
 
-Review [official Netbox plugin documentation](https://docs.netbox.dev/en/stable/plugins/#installing-plugins) for installation instructions.
+Review [official Netbox plugin documentation](https://netboxlabs.com/docs/netbox/plugins/installation/) for installation instructions.
 
 You install the plugin from pypi with pip. Make sure you activate Netbox's virtual
 environment first:
@@ -333,7 +327,7 @@ If you're running under netbox-docker, you can skip this as migrations and index
 
 ### Settings
 
-If you want to override the defaults for the plugin, you can do so in your via `/opt/netbox/netbox/netbox/configuration.py`,
+If you want to override the defaults for the plugin, you can do so via `/opt/netbox/netbox/netbox/configuration.py`,
  or if you use netbox-docker, your `/configuration/plugins.py` file :
 
 ```python
@@ -357,11 +351,11 @@ PLUGINS_CONFIG = {
 | Setting | Default value | Description |
 |---------|---------------|-------------|
 | `top_level_menu` | `True`| Add netbox-inventory to the top level of netbox navigation menu under Inventory heading. If set to False the plugin will add a menu item under the Plugins menu item.
-| `used_status_name` | `'used'`| Status that indicates asset is in use. See "Automatic management of asset status" below for more info on this setting.
+| `used_status_name` | `'used'`| Status that indicates asset is in use. See "Automatic management of asset status" above for more info on this setting.
 | `used_additional_status_names` | `[]` (empty list) | List of statuses that are also considered as in use.
-| `stored_status_name` | `'stored'`| Status that indicates asset is in storage. See "Automatic management of asset status" below for more info on this setting.
+| `stored_status_name` | `'stored'`| Status that indicates asset is in storage. See "Automatic management of asset status" above for more info on this setting.
 | `stored_additional_status_names` | `['retired',]`| List of statuses that are also considered as not in use by various filters.
-| `sync_hardware_serial_asset_tag` | `False` | When an asset is assigned or unassigned to a device, module or inventory item, update its serial number and asset tag to be in sync with the asset? For device and module device type or module type is also updated to match asset. For inventory items, manufacturer and part ID are updated to match asset. |
+| `sync_hardware_serial_asset_tag` | `False` | Make the asset the source of the serial number and asset tag of the device, module, inventory item or rack it is assigned to. On assignment, and whenever the asset's serial number or asset tag changes, both are copied to the hardware, replacing its values. For inventory items, manufacturer and part ID are also set from the asset's inventory item type. When an asset is reassigned to hardware of a different device, module or rack type, the hardware's type is changed to match the asset. When an asset is unassigned, the hardware's serial number and asset tag are cleared. While an asset is assigned, its hardware's serial number and asset tag can't be edited directly. |
 | `asset_unique_serial` | `False` | Require asset serial numbers to be unique across all assets, regardless of hardware kind or manufacturer. Comparison is not case sensitive. After turning this on, existing duplicates can't be edited until the duplicate is resolved. |
 | `asset_unique_asset_tag` | `False` | Require asset tags to be unique across all assets, regardless of owning tenant. Comparison is not case sensitive. After turning this on, existing duplicates can't be edited until the duplicate is resolved. |
 | `asset_import_create_purchase` | `False` | When importing assets, automatically create any given purchase, delivery or supplier if it doesn't exist already |
@@ -376,9 +370,9 @@ PLUGINS_CONFIG = {
 | `prefill_asset_tag_create_inventoryitem` | `False` | When hardware inventory item is created from an asset, prefill the tags to match the tags associated to the asset. |
 | `audit_window` | `240` | Defines a sliding timeframe starting from the current time in minutes. If an audit trail exists for a particular object in this window, it is marked as seen when an audit trail is run to avoid repeated actions. |
 
-You can extend or define your own status choices for Asset, via [`FIELD_CHOICES`](https://docs.netbox.dev/en/stable/configuration/data-validation/#field_choices) setting in Netbox:
+You can extend or define your own status choices for Asset, via [`FIELD_CHOICES`](https://netboxlabs.com/docs/netbox/configuration/data-validation/#field_choices) setting in Netbox:
 
-```
+```py
 FIELD_CHOICES = {
     'netbox_inventory.Asset.status+': (
         ('repair', 'In repair', 'orange'),
@@ -417,7 +411,7 @@ PLUGINS_CONFIG = {
         'display_setting': {
             "netbox_inventory.supplier": "left_page",
             "netbox_inventory.purchase": "full_width_page",
-            "netbox_inventory.delivery": "righ_page",
+            "netbox_inventory.delivery": "right_page",
         },
     },
 }
@@ -464,7 +458,7 @@ Inventory Item Type - List View
 
 ## Development
 
-Mostly reffer to netbox's own development docs. Especially the [Getting started](https://netboxlabs.com/docs/netbox/development/getting-started/) chapter.
+Mostly refer to netbox's own development docs. Especially the [Getting started](https://netboxlabs.com/docs/netbox/development/getting-started/) chapter.
 
 ### Running tests
 
