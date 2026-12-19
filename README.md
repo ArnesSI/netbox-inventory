@@ -274,56 +274,105 @@ support older netbox version as per table below:
 
 ## Installing
 
-Review [official Netbox plugin documentation](https://netboxlabs.com/docs/netbox/plugins/installation/) for installation instructions.
+These steps follow the [NetBox plugin installation guide](https://netboxlabs.com/docs/netbox/plugins/installation/)
+for a standard NetBox installation in `/opt/netbox`. If you use netbox-docker, see
+[NetBox Docker](#netbox-docker) below.
 
-You install the plugin from pypi with pip. Make sure you activate Netbox's virtual
-environment first:
+### 1. Install the Python package
 
-```bash
-$ source /opt/netbox/venv/bin/activate
-(venv) $ pip install netbox-inventory
-```
-
-For adding to a NetBox Docker setup see
-[the general instructions for using netbox-docker with plugins](https://github.com/netbox-community/netbox-docker/wiki/Using-Netbox-Plugins).
-
-You can install a development version directly from GitHub:
+The recommended way is to add the package to NetBox's `local_requirements.txt`.
+NetBox's upgrade script then installs it, and reinstalls it every time it rebuilds the
+virtual environment:
 
 ```bash
-pip install https://github.com/ArnesSI/netbox-inventory/archive/master.tar.gz
+$ sudo sh -c "echo 'netbox-inventory' >> /opt/netbox/local_requirements.txt"
 ```
 
-or by adding to your `local_requirements.txt` or `plugin_requirements.txt` (netbox-docker):
+> [!TIP]
+> Each plugin release series supports one NetBox version (see [Compatibility](#compatibility)).
+> To avoid installing a release that needs a newer NetBox, you can pin the series, e.g.
+> `netbox-inventory~=2.7.0` for NetBox 4.7.
+
+To install the development version from GitHub instead, add the archive of the `master`
+branch:
 
 ```bash
-https://github.com/ArnesSI/netbox-inventory/archive/master.tar.gz
+$ sudo sh -c "echo 'https://github.com/ArnesSI/netbox-inventory/archive/master.tar.gz' >> /opt/netbox/local_requirements.txt"
 ```
 
-After installation, enable the plugin in `/opt/netbox/netbox/netbox/configuration.py`,
- or if you use netbox-docker, your `/configuration/plugins.py` file :
+### 2. Enable the plugin
+
+Add the plugin to `PLUGINS` in `/opt/netbox/netbox/netbox/configuration.py`:
 
 ```python
 PLUGINS = [
-    'netbox_inventory'
+    'netbox_inventory',
 ]
 
 PLUGINS_CONFIG = {
-    "netbox_inventory": {},
+    'netbox_inventory': {},
 }
 ```
 
 Available configuration settings you can use in `PLUGINS_CONFIG` are described
-below under [settings](#settings).
+below under [Settings](#settings).
 
-The last step is to apply database migrations and update netbox search index:
+### 3. Run the upgrade script
 
 ```bash
-(venv) $ cd /opt/netbox/netbox/
-(venv) $ python3 manage.py migrate
-(venv) $ python3 manage.py reindex --lazy
+$ sudo /opt/netbox/upgrade.sh
 ```
 
-If you're running under netbox-docker, you can skip this as migrations and index updates are applied if needed automatically when you bring up the containers.
+The script installs the package, applies database migrations, collects static files
+and updates the search index.
+
+<details>
+<summary>Installing without the upgrade script</summary>
+
+Install the package with the Python interpreter from NetBox's virtual environment:
+
+```bash
+$ /opt/netbox/venv/bin/python3 -m pip install netbox-inventory
+# or the development version:
+$ /opt/netbox/venv/bin/python3 -m pip install https://github.com/ArnesSI/netbox-inventory/archive/master.tar.gz
+```
+
+Then enable the plugin as in step 2, apply database migrations and update the search
+index:
+
+```bash
+$ source /opt/netbox/venv/bin/activate
+(venv) $ cd /opt/netbox/
+(venv) $ python3 netbox/manage.py migrate
+(venv) $ python3 netbox/manage.py reindex --lazy
+```
+
+The plugin has no static files, so `collectstatic` is not needed.
+</details>
+
+### 4. Restart NetBox
+
+Restart the WSGI service and the RQ workers to load the plugin:
+
+```bash
+$ sudo systemctl restart netbox netbox-rq
+```
+
+### Upgrading
+
+Run `sudo /opt/netbox/upgrade.sh` again and restart NetBox as in step 4. The script
+installs the latest release allowed by `local_requirements.txt` and applies any new
+migrations. Before upgrading NetBox to a new minor version, check
+[Compatibility](#compatibility) and update the version in `local_requirements.txt` if
+you set one.
+
+### NetBox Docker
+
+Add `netbox-inventory` (or the GitHub archive URL above for the development version)
+to `plugin_requirements.txt` and enable the plugin in `configuration/plugins.py` as in
+step 2. See [the general instructions for using netbox-docker with plugins](https://github.com/netbox-community/netbox-docker/wiki/Using-Netbox-Plugins)
+for building the image. Migrations and search index updates are applied
+automatically when the containers start.
 
 ### Settings
 
