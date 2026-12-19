@@ -611,3 +611,20 @@ python -m django compilemessages -l en
 ```
 
 Commit both `locale/en/LC_MESSAGES/django.po` and `django.mo`.
+
+### Releasing
+
+1. Set the new version in `pyproject.toml`, `netbox_inventory/version.py` and
+   `netbox_inventory/tests/test_load.py`.
+2. Add the release to the top of [COMPATIBILITY.md](COMPATIBILITY.md). If the supported
+   NetBox version changes, also update `min_version` in `netbox_inventory/__init__.py`,
+   the [Compatibility](#compatibility) table and the matrix in
+   [test.yml](.github/workflows/test.yml).
+3. Check the versions match, push, and wait for CI to pass:
+   `python scripts/version-check.py vX.Y.Z`
+4. Tag and push the tag:
+   `git tag -a vX.Y.Z -m vX.Y.Z && git push origin vX.Y.Z`.
+   [publish.yaml](.github/workflows/publish.yaml) checks the versions, publishes to PyPI
+   and creates a draft GitHub release.
+5. Edit the draft release notes (add upgrade notes, e.g. new migrations or settings)
+   and publish the release.
