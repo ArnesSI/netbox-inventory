@@ -272,6 +272,9 @@ support older netbox version as per table below:
 |       4.6      |      2.6.x     |
 |       4.7      |      2.7.x     |
 
+See [COMPATIBILITY.md](COMPATIBILITY.md) for the minimum and maximum NetBox version of
+every release.
+
 ## Installing
 
 These steps follow the [NetBox plugin installation guide](https://netboxlabs.com/docs/netbox/plugins/installation/)
@@ -569,7 +572,7 @@ python manage.py test netbox_inventory.tests --parallel 4
   or upgrading NetBox, because the kept database is then out of date.
 * CI ([test.yml](.github/workflows/test.yml)) instead uses this repository's
   [testing/configuration_testing.py](testing/configuration_testing.py) as NetBox's
-  configuration and runs against the NetBox version in its matrix.
+  configuration and runs against the NetBox versions in its matrix.
 
 #### SQL query count baselines
 
