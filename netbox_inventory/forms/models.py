@@ -5,6 +5,7 @@ from dcim.models import DeviceType, Location, Manufacturer, ModuleType, RackType
 from netbox.forms import NetBoxModelForm, PrimaryModelForm
 from tenancy.models import Contact, ContactGroup, Tenant
 from utilities.forms.fields import (
+    ChoiceField,
     ContentTypeChoiceField,
     DynamicModelChoiceField,
     JSONField,
@@ -15,7 +16,11 @@ from utilities.forms.widgets import DatePicker
 
 from ..constants import AUDITFLOW_OBJECT_TYPE_CHOICES
 from ..models import *
-from netbox_inventory.choices import HardwareKindChoices
+from netbox_inventory.choices import (
+    AssetStatusChoices,
+    HardwareKindChoices,
+    PurchaseStatusChoices
+)
 
 __all__ = (
     'AssetRoleForm',
@@ -135,6 +140,11 @@ class InventoryItemTypeForm(PrimaryModelForm):
 
 
 class AssetForm(PrimaryModelForm):
+    status = ChoiceField(
+        label=_('Status'),
+        choices=AssetStatusChoices,
+        initial=get_status_for('stored'),
+    )
     manufacturer = DynamicModelChoiceField(
         queryset=Manufacturer.objects.all(),
         required=False,
@@ -336,6 +346,11 @@ class SupplierForm(PrimaryModelForm):
 
 
 class PurchaseForm(PrimaryModelForm):
+    status = ChoiceField(
+        label=_('Status'),
+        choices=PurchaseStatusChoices,
+    )
+
     fieldsets = (
         FieldSet(
             'supplier', 'name', 'status', 'date', 'description', 'tags', name=_('Purchase')
