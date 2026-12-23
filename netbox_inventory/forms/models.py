@@ -14,13 +14,9 @@ from utilities.forms.fields import (
 from utilities.forms.rendering import FieldSet
 from utilities.forms.widgets import DatePicker
 
+from ..choices import AssetStatusChoices, HardwareKindChoices, PurchaseStatusChoices
 from ..constants import AUDITFLOW_OBJECT_TYPE_CHOICES
 from ..models import *
-from netbox_inventory.choices import (
-    AssetStatusChoices,
-    HardwareKindChoices,
-    PurchaseStatusChoices
-)
 
 __all__ = (
     'AssetRoleForm',
