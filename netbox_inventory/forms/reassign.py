@@ -12,7 +12,7 @@ from dcim.models import (
     Site,
 )
 from netbox.forms import NetBoxModelForm
-from utilities.forms.fields import DynamicModelChoiceField
+from utilities.forms.fields import ChoiceField, DynamicModelChoiceField
 from utilities.forms.rendering import FieldSet
 
 from ..choices import AssetStatusChoices
@@ -41,7 +41,7 @@ class AssetReassignMixin(forms.Form):
         },
         help_text=_('Limit New Asset choices only to assets stored at this location'),
     )
-    asset_status = forms.ChoiceField(
+    asset_status = ChoiceField(
         choices=AssetStatusChoices,
         initial=get_status_for('stored'),
         label=_('Status'),

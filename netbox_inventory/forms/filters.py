@@ -22,6 +22,7 @@ from utilities.forms import BOOLEAN_WITH_BLANK_CHOICES
 from utilities.forms.fields import (
     ContentTypeChoiceField,
     DynamicModelMultipleChoiceField,
+    MultipleChoiceField,
     TagFilterField,
 )
 from utilities.forms.rendering import FieldSet
@@ -201,7 +202,7 @@ class AssetFilterForm(ContactModelFilterForm, PrimaryModelFilterSetForm):
         ),
     )
 
-    status = forms.MultipleChoiceField(
+    status = MultipleChoiceField(
         choices=AssetStatusChoices,
         required=False,
     )
@@ -227,7 +228,7 @@ class AssetFilterForm(ContactModelFilterForm, PrimaryModelFilterSetForm):
         null_option='None',
         label=_('Asset role'),
     )
-    kind = forms.MultipleChoiceField(
+    kind = MultipleChoiceField(
         choices=HardwareKindChoices,
         required=False,
         help_text=_('Type of hardware'),
@@ -479,7 +480,7 @@ class PurchaseFilterForm(PrimaryModelFilterSetForm):
         required=False,
         label=_('Supplier'),
     )
-    status = forms.MultipleChoiceField(
+    status = MultipleChoiceField(
         choices=PurchaseStatusChoices,
         required=False,
     )

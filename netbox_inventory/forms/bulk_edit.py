@@ -8,7 +8,7 @@ from netbox.forms import PrimaryModelBulkEditForm
 from netbox.forms.mixins import ChangelogMessageMixin
 from tenancy.models import Contact, ContactGroup, Tenant
 from utilities.forms import BulkEditForm, add_blank_choice
-from utilities.forms.fields import DynamicModelChoiceField
+from utilities.forms.fields import ChoiceField, DynamicModelChoiceField
 from utilities.forms.rendering import FieldSet
 from utilities.forms.widgets import BulkEditNullBooleanSelect, DatePicker
 
@@ -85,7 +85,7 @@ class AssetBulkEditForm(PrimaryModelBulkEditForm):
     name = forms.CharField(
         required=False,
     )
-    status = forms.ChoiceField(
+    status = ChoiceField(
         choices=add_blank_choice(AssetStatusChoices),
         required=False,
         initial='',
@@ -259,7 +259,7 @@ class SupplierBulkEditForm(PrimaryModelBulkEditForm):
 
 
 class PurchaseBulkEditForm(PrimaryModelBulkEditForm):
-    status = forms.ChoiceField(
+    status = ChoiceField(
         choices=add_blank_choice(PurchaseStatusChoices),
         required=False,
         initial='',
